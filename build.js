@@ -26,6 +26,9 @@ function esc(value) {
 
 const file = (page) => `${page}.html`;
 
+// small card used for subjects, hobbies and activities
+const item = (name, text) => `<li class="subject reveal"><h3>${esc(name)}</h3><p>${esc(text)}</p></li>`;
+
 // short content hash, so a new deploy never mixes old cached CSS/JS with new HTML
 function ver(rel) {
   const buf = fs.readFileSync(path.join(ROOT, rel));
@@ -134,7 +137,7 @@ const render = {
 
   education(c) {
     const p = c.pages.education;
-    const subj = p.subjects.map((s) => `<li class="subject reveal"><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('');
+    const subj = p.subjects.map((s) => item(s.name, s.text)).join('');
     const now = p.now.map((s) => `<li>${esc(s)}</li>`).join('');
     return `${pageHead(c, 'education', p.h1, p.lead)}
 <section class="block" aria-labelledby="uni-h">
@@ -175,9 +178,9 @@ const render = {
 
   life(c) {
     const p = c.pages.life;
-    const hob = p.hobbies.map((h) => `<li class="subject reveal"><h3>${esc(h.name)}</h3><p>${esc(h.text)}</p></li>`).join('');
+    const hob = p.hobbies.map((h) => item(h.name, h.text)).join('');
     const ach = p.achievements.map((a) => `<li class="reveal"><p class="timeline__when">${esc(a.year)}</p><p>${esc(a.text)}</p></li>`).join('');
-    const extra = p.extra.map((e) => `<li class="subject reveal"><h3>${esc(e.name)}</h3><p>${esc(e.text)}</p></li>`).join('');
+    const extra = p.extra.map((e) => item(e.name, e.text)).join('');
     return `${pageHead(c, 'life', p.h1, p.lead)}
 <section class="block" aria-labelledby="hob-h"><h2 id="hob-h">${esc(p.hobbiesTitle)}</h2><ul class="subjects">${hob}</ul></section>
 <section class="block" aria-labelledby="ach-h"><h2 id="ach-h">${esc(p.achTitle)}</h2><ol class="timeline">${ach}</ol></section>
