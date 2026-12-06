@@ -2,9 +2,10 @@
   'use strict';
 
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var MAX = 1000;
 
-  function check(v) {
+  // 800 chars: Cyrillic is %-encoded to 6 bytes per letter, longer mailto URLs get cut by some mail apps
+  function check(v, max) {
+    var MAX = max || 800;
     var name = (v.name || '').trim();
     var email = (v.email || '').trim();
     var msg = (v.message || '').trim();
@@ -50,14 +51,14 @@
 
   ['name', 'email', 'message'].forEach(function (f) {
     form.elements[f].addEventListener('input', function () {
-      if (form.elements[f].getAttribute('aria-invalid')) show(f, check(values())[f]);
+      if (form.elements[f].getAttribute('aria-invalid')) show(f, check(values(), +form.getAttribute('data-max'))[f]);
     });
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = values();
-    var bad = check(v);
+    var bad = check(v, +form.getAttribute('data-max'));
     var first = null;
     ['name', 'email', 'message'].forEach(function (f) {
       show(f, bad[f]);

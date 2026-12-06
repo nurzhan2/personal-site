@@ -6,8 +6,9 @@
     "navLabel": "Main navigation",
     "langLabel": "Language",
     "role": "Software engineering student · backend developer",
-    "footer": "No cookies, no trackers. Content is written and checked by me.",
+    "footer": "No trackers. The hosting adds one technical security cookie. Content is written and checked by me.",
     "source": "Source code",
+    "email": "Email",
     "privacyLink": "Privacy",
     "newTab": "opens in a new tab"
   },
@@ -31,10 +32,22 @@
       "ctaContact": "Write to me",
       "factsTitle": "In short",
       "facts": [
-        { "k": "Study", "v": "Computer Engineering and Software, KBTU, 3rd year" },
-        { "k": "Work", "v": "Full-stack developer at Qorsa web studio" },
-        { "k": "Main stack", "v": "Python, FastAPI, PostgreSQL, Java" },
-        { "k": "Languages", "v": "Kazakh, Russian, English" }
+        {
+          "k": "Study",
+          "v": "Computer Engineering and Software, KBTU, 3rd year"
+        },
+        {
+          "k": "Work",
+          "v": "Full-stack developer at Qorsa web studio"
+        },
+        {
+          "k": "Main stack",
+          "v": "Python, FastAPI, PostgreSQL, Java"
+        },
+        {
+          "k": "Languages",
+          "v": "Kazakh, Russian, English"
+        }
       ],
       "cardsTitle": "What you will find here",
       "cards": {
@@ -59,30 +72,80 @@
       },
       "schoolTitle": "Before KBTU",
       "school": {
-        "name": "Secondary school, Kazakhstan",
+        "name": "Secondary School No. 15 named after Kenen Azirbayev, Burunday",
         "years": "Finished in 2024",
         "note": "At school I liked mathematics and computers most, and this is why I chose engineering."
       },
       "subjectsTitle": "Completed subjects",
       "subjectsNote": "Selected subjects from my first two years. I list what each subject taught me, not grades.",
       "subjects": [
-        { "name": "Principles of Programming I and II", "text": "My base in programming: variables, functions, data structures, files and first object-oriented programs." },
-        { "name": "Discrete Structures", "text": "Logic, sets, graphs and counting — the mathematics behind algorithms and databases." },
-        { "name": "Calculus 1 and 2", "text": "Limits, derivatives, integrals and series, used later in physics and machine learning." },
-        { "name": "Linear Algebra for Engineers", "text": "Vectors, matrices and systems of equations, the language of graphics and ML models." },
-        { "name": "Algorithms and Data Structures", "text": "Sorting, trees, graphs, dynamic programming and how to measure complexity." },
-        { "name": "Databases", "text": "Relational modelling, SQL, normal forms, indexes and transactions." },
-        { "name": "Object-Oriented Programming and Design", "text": "Classes, interfaces, design principles and UML for building larger programs." },
-        { "name": "Operating Systems and System Programming", "text": "Processes, threads, memory, file systems and writing programs close to the OS." },
-        { "name": "Web Development", "text": "HTML, CSS, JavaScript and server-side basics for building web applications." },
-        { "name": "Introduction to Machine Learning", "text": "Regression, classification, model evaluation and working with data in Python." },
-        { "name": "Statistics", "text": "Probability, distributions, estimation and hypothesis testing." },
-        { "name": "Physics I", "text": "Mechanics and the habit of building a model before calculating." },
-        { "name": "Information and Communication Technologies", "text": "Computer networks, the internet, cloud services and information security basics." },
-        { "name": "History of Kazakhstan", "text": "The history of my country from ancient times to independence." }
+        {
+          "name": "Principles of Programming I and II",
+          "text": "My base in programming: variables, functions, data structures, files and first object-oriented programs."
+        },
+        {
+          "name": "Discrete Structures",
+          "text": "Logic, sets, graphs and counting — the mathematics behind algorithms and databases."
+        },
+        {
+          "name": "Calculus 1 and 2",
+          "text": "Limits, derivatives, integrals and series, used later in physics and machine learning."
+        },
+        {
+          "name": "Linear Algebra for Engineers",
+          "text": "Vectors, matrices and systems of equations, the language of graphics and ML models."
+        },
+        {
+          "name": "Algorithms and Data Structures",
+          "text": "Sorting, trees, graphs, dynamic programming and how to measure complexity."
+        },
+        {
+          "name": "Databases",
+          "text": "Relational modelling, SQL, normal forms, indexes and transactions."
+        },
+        {
+          "name": "Object-Oriented Programming and Design",
+          "text": "Classes, interfaces, design principles and UML for building larger programs."
+        },
+        {
+          "name": "Operating Systems and System Programming",
+          "text": "Processes, threads, memory, file systems and writing programs close to the OS."
+        },
+        {
+          "name": "Web Development",
+          "text": "HTML, CSS, JavaScript and server-side basics for building web applications."
+        },
+        {
+          "name": "Introduction to Machine Learning",
+          "text": "Regression, classification, model evaluation and working with data in Python."
+        },
+        {
+          "name": "Statistics",
+          "text": "Probability, distributions, estimation and hypothesis testing."
+        },
+        {
+          "name": "Physics I",
+          "text": "Mechanics and the habit of building a model before calculating."
+        },
+        {
+          "name": "Information and Communication Technologies",
+          "text": "Computer networks, the internet, cloud services and information security basics."
+        },
+        {
+          "name": "History of Kazakhstan",
+          "text": "The history of my country from ancient times to independence."
+        }
       ],
       "nowTitle": "Studying this semester",
-      "now": ["Software Engineering (CSCI2208)", "Computer Architecture", "Differential Equations", "Data Collection and Preparation", "Foundations of Electrical Engineering I", "ICPC programming", "Philosophy"]
+      "now": [
+        "Software Engineering (CSCI2208)",
+        "Computer Architecture",
+        "Differential Equations",
+        "Data Collection and Preparation",
+        "Foundations of Electrical Engineering I",
+        "ICPC programming",
+        "Philosophy"
+      ]
     },
     "projects": {
       "title": "Projects — Nurzhan Kalmurat",
@@ -91,12 +154,30 @@
       "lead": "Most of my work is backend code for services that talk to real customers. The model never decides prices or facts — they come from code and the database.",
       "code": "Code on GitHub",
       "items": {
-        "sales": { "title": "LLM sales agent", "text": "An assistant that answers customer questions for a leisure complex. Prices come from a pricing engine and free slots from the booking system; difficult cases go to a human manager." },
-        "voice": { "title": "Voice ordering agent", "text": "A phone agent that takes food delivery orders in Russian and sends them to the kitchen board." },
-        "offer": { "title": "Who Wants an Offer?", "text": "A job-search tool: it reads a CV, ranks vacancies and drafts cover letters. It applies only after the person confirms." },
-        "leads": { "title": "B2B lead pipeline", "text": "Python workers collect public company data; a Java core removes duplicates, scores leads and sends the best ones to a CRM." },
-        "vr": { "title": "Tactical medicine VR trainer", "text": "A VR trainer for first aid in combat conditions on Meta Quest 3S, with scenarios and a score at the end. Shown at the Satbayev University open day." },
-        "site": { "title": "This website", "text": "Built for the KBTU Software Engineering course: requirements, UML, tests, AI-assisted coding and agentic code review." }
+        "sales": {
+          "title": "LLM sales agent",
+          "text": "An assistant that answers customer questions for a leisure complex. Prices come from a pricing engine and free slots from the booking system; difficult cases go to a human manager."
+        },
+        "voice": {
+          "title": "Voice ordering agent",
+          "text": "A phone agent that takes food delivery orders in Russian and sends them to the kitchen board."
+        },
+        "offer": {
+          "title": "Who Wants an Offer?",
+          "text": "A job-search tool: it reads a CV, ranks vacancies and drafts cover letters. It applies only after the person confirms."
+        },
+        "leads": {
+          "title": "B2B lead pipeline",
+          "text": "Python workers collect public company data; a Java core removes duplicates, scores leads and sends the best ones to a CRM."
+        },
+        "vr": {
+          "title": "Tactical medicine VR trainer",
+          "text": "A VR trainer for first aid in combat conditions on Meta Quest 3S, with scenarios and a score at the end. Shown at the Satbayev University open day."
+        },
+        "site": {
+          "title": "This website",
+          "text": "Built for the KBTU Software Engineering course: requirements, UML, tests, AI-assisted coding and agentic code review."
+        }
       },
       "privateTitle": "Client work without public code",
       "private": [
@@ -111,21 +192,48 @@
       "lead": "Sport keeps me calm, competitions keep me sharp, and real projects teach me what courses cannot.",
       "hobbiesTitle": "Hobbies",
       "hobbies": [
-        { "name": "Freestyle wrestling", "text": "I train regularly. Wrestling taught me discipline and how to keep going when I am tired." },
-        { "name": "Swimming", "text": "My way to recover after training and long days at the computer." },
-        { "name": "Electronics and 3D printing", "text": "I build small Arduino devices and print parts for them on a 3D printer." }
+        {
+          "name": "Freestyle wrestling",
+          "text": "I train regularly. Wrestling taught me discipline and how to keep going when I am tired."
+        },
+        {
+          "name": "Swimming",
+          "text": "My way to recover after training and long days at the computer."
+        },
+        {
+          "name": "Electronics and 3D printing",
+          "text": "I build small Arduino devices and print parts for them on a 3D printer."
+        }
       ],
       "achTitle": "Achievements",
       "achievements": [
-        { "year": "2026", "text": "Received the state scholarship at KBTU." },
-        { "year": "2026", "text": "Took part in ICPC (International Collegiate Programming Contest) with a team of three students." },
-        { "year": "2026", "text": "Presented my VR first-aid trainer at the Satbayev University open day." }
+        {
+          "year": "2026",
+          "text": "Received the state scholarship at KBTU."
+        },
+        {
+          "year": "2026",
+          "text": "Took part in ICPC (International Collegiate Programming Contest) with a team of three students."
+        },
+        {
+          "year": "2026",
+          "text": "Presented my VR first-aid trainer at the Satbayev University open day."
+        }
       ],
       "extraTitle": "Extracurricular activities",
       "extra": [
-        { "name": "ICPC training", "text": "Weekly practice in algorithms with my team and our coach." },
-        { "name": "Work at Qorsa web studio", "text": "More than a year as a full-stack developer: websites, bots and backend services for clients." },
-        { "name": "Own projects", "text": "AI agents and tools that I build and publish on GitHub." }
+        {
+          "name": "ICPC training",
+          "text": "Weekly practice in algorithms with my team and our coach."
+        },
+        {
+          "name": "Work at Qorsa web studio",
+          "text": "More than a year as a full-stack developer: websites, bots and backend services for clients."
+        },
+        {
+          "name": "Own projects",
+          "text": "AI agents and tools that I build and publish on GitHub."
+        }
       ]
     },
     "plans": {
@@ -134,10 +242,26 @@
       "h1": "Plans",
       "lead": "These are my goals, not results. I will update this page when they change.",
       "steps": [
-        { "when": "2026 – 2027", "title": "Stronger fundamentals", "text": "Improve algorithms through ICPC and practice in Java, learn Spring Boot deeper, and finish the core engineering courses." },
-        { "when": "2027", "title": "Internship", "text": "Get a backend or AI engineering internship in a large technology company in Kazakhstan." },
-        { "when": "2028", "title": "Bachelor's degree", "text": "Graduate from KBTU with a final project about reliable AI agents for business." },
-        { "when": "After 2028", "title": "Own engineering studio", "text": "Work as a backend engineer and later open my own small studio for AI automation for Kazakh businesses." }
+        {
+          "when": "2026 – 2027",
+          "title": "Stronger fundamentals",
+          "text": "Improve algorithms through ICPC and practice in Java, learn Spring Boot deeper, and finish the core engineering courses."
+        },
+        {
+          "when": "2027",
+          "title": "Internship",
+          "text": "Get a backend or AI engineering internship in a large technology company in Kazakhstan."
+        },
+        {
+          "when": "2028",
+          "title": "Bachelor's degree",
+          "text": "Graduate from KBTU with a final project about reliable AI agents for business."
+        },
+        {
+          "when": "After 2028",
+          "title": "Own engineering studio",
+          "text": "Work as a backend engineer and later open my own small studio for AI automation for Kazakh businesses."
+        }
       ]
     },
     "contact": {
@@ -154,13 +278,13 @@
         "errName": "Please write your name.",
         "errEmail": "Please write an email like name@example.com.",
         "errShort": "The message is too short — at least 10 characters.",
-        "errLong": "The message is too long — at most 1000 characters.",
+        "errLong": "The message is too long — at most 800 characters.",
         "ok": "Your mail app should open now. If it does not, use the links below.",
         "subject": "Message from the website"
       },
       "linksTitle": "Professional links",
       "privacyTitle": "Privacy",
-      "privacy": "This site does not use cookies, analytics or trackers. The contact form does not send or store anything on this server: it only opens your own email app with the text you typed. I publish only information I chose to share; grades, documents and private contacts are not published."
+      "privacy": "This site itself sets no cookies and uses no analytics or trackers. The free hosting (InfinityFree) adds one technical security cookie to stop bots. Your chosen language is remembered only in your own browser (localStorage). The contact form does not send or store anything on this server: it only opens your own email app with the text you typed. I publish only information I chose to share; grades, documents and private contacts are not published."
     }
   },
   "notFound": {

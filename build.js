@@ -8,6 +8,8 @@ const DIST = path.join(ROOT, 'dist');
 
 const site = readJson('content/site.json');
 const LANGS = site.langs.map((l) => l.code);
+const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'";
+const LOCALE = { kk: 'kk_KZ', ru: 'ru_KZ', en: 'en_US' };
 
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -23,6 +25,27 @@ function esc(value) {
 }
 
 const file = (page) => `${page}.html`;
+
+// short content hash, so a new deploy never mixes old cached CSS/JS with new HTML
+function ver(rel) {
+  const buf = fs.readFileSync(path.join(ROOT, rel));
+  return require('crypto').createHash('sha1').update(buf).digest('hex').slice(0, 8);
+}
+
+function head({ lang, title, description, prefix, extra = '' }) {
+  return `<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  ${extra}
+  <link rel="icon" href="${prefix}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${prefix}assets/styles.css?v=${ver('assets/styles.css')}">
+  <script src="${prefix}assets/main.js?v=${ver('assets/main.js')}" defer></script>
+</head>`;
+}
 
 // <a> to another site: new tab + hidden hint for screen readers
 function ext(href, label, c, cls) {
@@ -138,7 +161,7 @@ const render = {
       .map((pr) => {
         const t = p.items[pr.id];
         const stack = pr.stack.map((s) => `<li>${esc(s)}</li>`).join('');
-        return `<li class="project reveal"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><ul class="tags tags--small">${stack}</ul><p class="project__link">${ext(pr.repo, p.code, c, 'arrow')}</p></li>`;
+        return `<li class="project reveal"><h2>${esc(t.title)}</h2><p>${esc(t.text)}</p><ul class="tags tags--small">${stack}</ul><p class="project__link">${ext(pr.repo, p.code, c, 'arrow')}</p></li>`;
       })
       .join('');
     const priv = p.private.map((s) => `<li>${esc(s)}</li>`).join('');
@@ -163,7 +186,7 @@ const render = {
 
   plans(c) {
     const p = c.pages.plans;
-    const steps = p.steps.map((s) => `<li class="reveal"><p class="timeline__when">${esc(s.when)}</p><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('');
+    const steps = p.steps.map((s) => `<li class="reveal"><p class="timeline__when">${esc(s.when)}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></li>`).join('');
     return `${pageHead(c, 'plans', p.h1, p.lead)}
 <ol class="timeline timeline--big">${steps}</ol>`;
   },
@@ -179,10 +202,10 @@ const render = {
     </div>`;
     return `${pageHead(c, 'contact', p.h1, p.lead)}
 <div class="contact">
-  <form class="form reveal" id="contact-form" novalidate data-to="${esc(site.email)}" data-subject="${esc(f.subject)}" data-errors="${esc(JSON.stringify(errs))}">
+  <form class="form reveal" id="contact-form" novalidate data-to="${esc(site.email)}" data-subject="${esc(f.subject)}" data-errors="${esc(JSON.stringify(errs))}" data-max="${site.messageMax}">
     ${field('name', f.name, '<input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-err">')}
     ${field('email', f.email, '<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="f-email-err">')}
-    ${field('message', f.message, '<textarea id="f-message" name="message" rows="6" maxlength="1000" required aria-describedby="f-message-err"></textarea>')}
+    ${field('message', f.message, '<textarea id="f-message" name="message" rows="6" required aria-describedby="f-message-err"></textarea>')}
     <button class="btn" type="submit">${esc(f.send)}</button>
     <p class="form__status" id="form-status" role="status" data-ok="${esc(f.ok)}"></p>
   </form>
@@ -191,7 +214,7 @@ const render = {
     <ul class="links">
       <li>${icons.github}${ext(site.github, 'GitHub', c)}</li>
       <li>${icons.linkedin}${ext(site.linkedin, 'LinkedIn', c)}</li>
-      <li>${icons.mail}<a href="mailto:${esc(site.email)}">Email</a></li>
+      <li>${icons.mail}<a href="mailto:${esc(site.email)}">${esc(c.ui.email)}</a></li>
     </ul>
     <h2 id="privacy">${esc(p.privacyTitle)}</h2>
     <p>${esc(p.privacy)}</p>
@@ -202,27 +225,23 @@ const render = {
 
 function layout(c, page, body) {
   const p = c.pages[page];
-  const alt = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/${file(page)}">`).join('\n  ');
+  const url = `${site.url}/${c.lang}/${file(page)}`;
+  const alt = [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/${file(page)}">`), `<link rel="alternate" hreflang="x-default" href="${site.url}/">`].join('\n  ');
+  const og = [
+    `<meta property="og:title" content="${esc(p.title)}">`,
+    `<meta property="og:description" content="${esc(p.description)}">`,
+    '<meta property="og:type" content="website">',
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${site.url}/assets/img/nurzhan-800.jpg">`,
+    `<meta property="og:locale" content="${LOCALE[c.lang]}">`,
+    ...LANGS.filter((l) => l !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}">`),
+    `<link rel="canonical" href="${url}">`,
+    alt
+  ];
+  if (page === 'contact') og.push(`<script src="../assets/form.js?v=${ver('assets/form.js')}" defer></script>`);
   return `<!DOCTYPE html>
 <html lang="${c.lang}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>${esc(p.title)}</title>
-  <meta name="description" content="${esc(p.description)}">
-  <meta property="og:title" content="${esc(p.title)}">
-  <meta property="og:description" content="${esc(p.description)}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="${site.url}/${c.lang}/${file(page)}">
-  <meta property="og:image" content="${site.url}/assets/img/nurzhan-800.jpg">
-  <link rel="canonical" href="${site.url}/${c.lang}/${file(page)}">
-  ${alt}
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/styles.css">
-  <script src="../assets/main.js" defer></script>${page === 'contact' ? '\n  <script src="../assets/form.js" defer></script>' : ''}
-</head>
+${head({ lang: c.lang, title: p.title, description: p.description, prefix: '../', extra: og.join('\n  ') })}
 <body data-page="${page}">
 <a class="skip" href="#main">${esc(c.ui.skip)}</a>
 ${header(c, page)}
@@ -244,24 +263,12 @@ function rootPage(all) {
     .join('');
   return `<!DOCTYPE html>
 <html lang="kk">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <title>Нұржан Қалмұрат · Нуржан Калмурат · Nurzhan Kalmurat</title>
-  <meta name="description" content="Personal website of Nurzhan Kalmurat in Kazakh, Russian and English. Нұржан Қалмұраттың жеке сайты. Личный сайт Нуржана Калмурата.">
-  <link rel="canonical" href="${site.url}/">
-  ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/index.html">`).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${site.url}/">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/main.js" defer></script>
-</head>
+${head({ lang: 'kk', title: site.root.title, description: site.root.description, prefix: '', extra: [`<link rel="canonical" href="${site.url}/">`, ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/index.html">`), `<link rel="alternate" hreflang="x-default" href="${site.url}/">`].join('\n  ') })}
 <body class="root">
 <main id="main" class="wrap root__main">
   <p class="logo"><span class="logo__mark" aria-hidden="true">NK</span></p>
-  <h1><span lang="kk">Нұржан Қалмұрат</span> <span class="root__sep" aria-hidden="true">·</span> <span lang="ru">Нуржан Калмурат</span> <span class="root__sep" aria-hidden="true">·</span> <span lang="en">Nurzhan Kalmurat</span></h1>
-  <p class="lead"><span lang="kk">Тілді таңдаңыз</span> / <span lang="ru">Выберите язык</span> / <span lang="en">Choose a language</span></p>
+  <h1>${LANGS.map((l) => `<span lang="${l}">${esc(all[l].pages.index.h1)}</span>`).join(' <span class="root__sep" aria-hidden="true">·</span> ')}</h1>
+  <p class="lead">${LANGS.map((l) => `<span lang="${l}">${esc(site.root.choose[l])}</span>`).join(' / ')}</p>
   <ul class="picks">${cards}</ul>
 </main>
 </body>
@@ -281,9 +288,11 @@ function notFound(all) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <meta name="robots" content="noindex">
-  <title>404 · Page not found</title>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <title>404 · ${LANGS.map((l) => esc(all[l].notFound.title)).join(' · ')}</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=${ver('assets/styles.css')}">
 </head>
 <body class="root">
 <main id="main" class="wrap root__main">
