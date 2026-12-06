@@ -31,7 +31,7 @@ Requires Node.js 20+. E2E tests need a Chromium (`npx playwright install chromiu
 3. Check https://nurzhan-kalmurat.freedev.app in all three languages.
 
 ## History
-- `34ddb39` bolt.new v1, untouched (baseline from the first prompt)
+- `5be2efc` bolt.new v1, untouched (baseline from the first prompt)
 - next commits: bolt fix (prompt 2), migration to the final generator, tests, review fixes — see `git log`.
 
 ## Licence

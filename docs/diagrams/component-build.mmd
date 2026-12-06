@@ -1,0 +1,63 @@
+classDiagram
+    direction LR
+    class ContentJSON {
+      <<data>>
+      +meta: lang, title, description
+      +nav: labels
+      +pages: home, education, projects, life, plans, contact
+      +form: labels, errors
+    }
+    class SharedData {
+      <<data>>
+      site.json
+      +projects links
+      +social links
+      +pages list
+    }
+    class Templates {
+      <<presentation>>
+      layout.html
+      pages/*.html
+    }
+    class BuildScript {
+      <<build, Node.js>>
+      build.js
+      +loadContent(lang)
+      +render(template, data)
+      +escapeHtml(text)
+      +writePage(lang, page)
+      +copyAssets()
+    }
+    class Dist {
+      <<static release>>
+      index.html
+      404.html
+      kk/*.html
+      ru/*.html
+      en/*.html
+      assets/
+      .htaccess
+    }
+    class BrowserJS {
+      <<client>>
+      main.js : menu, reveal, lang memory
+      form.js : validation, mailto
+    }
+    class Styles {
+      <<presentation>>
+      styles.css
+    }
+    class Tests {
+      <<verification>>
+      unit: build + validation
+      e2e: Playwright + axe
+      html-validate, linkinator, eslint
+    }
+    ContentJSON --> BuildScript : read
+    SharedData --> BuildScript : read
+    Templates --> BuildScript : read
+    BuildScript --> Dist : write 19 pages
+    Styles --> Dist : copied
+    BrowserJS --> Dist : copied
+    Tests ..> Dist : check
+    Tests ..> BuildScript : check

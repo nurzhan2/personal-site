@@ -1,0 +1,126 @@
+# T1. Requirements baseline and Agile plan
+
+Project: personal website of Nurzhan Kalmurat (KBTU)
+Public URL: https://nurzhan-kalmurat.freedev.app
+
+## 1. Target audience and user goals
+
+| Audience | Goal on the site |
+|---|---|
+| Teacher and teaching assistants (KBTU) | Check education, completed subjects and evidence of engineering work |
+| Recruiters / internship managers (Almaty, remote) | See skills, projects and how to contact me |
+| Clients of freelance web work | Understand what I build and send a request |
+| Classmates, ICPC team, family | Read about interests and plans in their own language |
+
+Main user goals: (G1) understand who I am in 30 seconds, (G2) find education and subjects, (G3) open safe project links, (G4) read the site in Kazakh, Russian or English, (G5) contact me without seeing private data.
+
+## 2. Scope
+
+In scope: static personal website, 6 pages x 3 languages (kk, ru, en), language switcher, responsive layout, contact form (client-side validation, opens the visitor's mail app), privacy statement, light animations, deployment on InfinityFree free subdomain with HTTPS.
+
+## 3. Constraints
+
+- Free hosting only (InfinityFree): PHP/static files, no Node.js runtime, no paid domain, no paid AI subscription (bolt.new free tokens).
+- Deadline: 06.12.2026 23:59:59. One developer.
+- Must work without a database and without login.
+- Content must be truthful. No grades, GPA, birth date, home address, phone number, documents.
+
+## 4. Exclusions (out of scope)
+
+- Authentication and private areas (optional in the brief; not built, so no private photos are published at all).
+- Server-side mail sending (PHP `mail()` is unreliable on free hosting), database, analytics, cookies, comments, CMS.
+- Additional languages (Japanese, Chinese, etc.).
+
+## 5. Risks
+
+| ID | Risk | Likelihood (1-3) | Impact (1-3) | Score | Mitigation |
+|---|---|---|---|---|---|
+| R-01 | Wrong or unnatural Kazakh translation | 2 | 3 | 6 | Manual review by me, consistent glossary, test TC-04 |
+| R-02 | Generated text makes false claims about me | 2 | 3 | 6 | Content only from transcript + GitHub README, content inventory with source for every claim |
+| R-03 | Oversharing personal data (grades, birth date) | 2 | 3 | 6 | Data classification (T2), privacy review before deploy |
+| R-04 | InfinityFree delays (SSL, DNS up to 72 h) or bot protection blocks tools | 3 | 2 | 6 | Register hosting first; run automated checks locally; manual checks on live URL |
+| R-05 | Site looks similar to another student's site | 1 | 3 | 3 | Own design system, own content, no bolt default template kept |
+| R-06 | Deadline is too short | 3 | 2 | 6 | Small scope, prioritized backlog, time boxes |
+
+## 6. Functional requirements
+
+| ID | Requirement |
+|---|---|
+| FR-01 | The site shall have a Home page with a short introduction, photo and a clear language selector. |
+| FR-02 | The site shall provide every page in Kazakh, Russian and English. |
+| FR-03 | A visitor shall be able to switch language from every page and stay on the same page in the new language. |
+| FR-04 | The Education page shall show KBTU, my major (educational programme), years of study and my previous school. |
+| FR-05 | The Education page shall list completed subjects with a short, accurate description of each, without grades. |
+| FR-06 | The Projects page shall show projects with stack and links only to public, safe repositories. |
+| FR-07 | The Life page shall show hobbies, achievements and extracurricular activities. |
+| FR-08 | The Plans page shall describe future study and career plans. |
+| FR-09 | The Contact page shall have a form (name, email, message) with validation messages in the current language. |
+| FR-10 | The Contact page shall show professional links (GitHub, LinkedIn) and a short privacy statement. |
+| FR-11 | The site shall show a helpful 404 page in three languages instead of a server error. |
+
+## 7. Non-functional requirements
+
+| ID | Category | Requirement (measurable) |
+|---|---|---|
+| NFR-01 | Responsiveness | Layout works without horizontal scroll from 320 px to 1920 px width. |
+| NFR-02 | Usability | Every main page is reachable in at most 1 click from the navigation; current page and language are visibly marked. |
+| NFR-03 | Accessibility | WCAG 2.1 AA: 0 axe-core violations, alt text on all images, keyboard navigation with visible focus, colour contrast >= 4.5:1. |
+| NFR-04 | Privacy | No grades, GPA, birth date, home address, phone number or documents are published; the site sets no cookies and uses no trackers (hosting's own anti-bot cookie is disclosed). |
+| NFR-05 | Security | Site served over HTTPS; no secrets in the repository; contact form input is validated and length-limited; no inline user input is written into HTML. |
+| NFR-06 | Performance | Lighthouse performance >= 90 (mobile, local run); total page weight < 500 KB. |
+| NFR-07 | Maintainability | Content lives in one JSON file per language; HTML is generated by one build script; linter and tests run with one command. |
+| NFR-08 | Compatibility | Works in current Chrome, Firefox, Safari (WebKit) and on Android/iOS mobile browsers; UTF-8 shows Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і). |
+
+## 8. User stories and acceptance criteria
+
+US-01. As a visitor, I want to see who Nurzhan is on the first screen, so that I quickly decide if the site is useful for me. (FR-01, NFR-02)
+- AC-01. Given I open the root URL, When the page loads, Then I see a name, a one-line introduction, a photo with alt text and links to all main pages.
+- AC-02. Given I open the root URL on a 360 px wide phone, When the page loads, Then there is no horizontal scroll and the menu opens with one tap.
+
+US-02. As a Kazakh-speaking visitor, I want to read the site in Kazakh, so that I understand all content in my language. (FR-02, FR-03, NFR-08)
+- AC-03. Given I am on any page, When I choose "Қазақша", Then the same page opens in Kazakh with `lang="kk"` and all navigation labels, buttons and metadata are in Kazakh.
+- AC-04. Given I am on a Kazakh page, When I look at Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, і), Then they are shown correctly on the deployed site.
+
+US-03. As a teacher, I want to see education and completed subjects, so that I can check the required content. (FR-04, FR-05, NFR-04)
+- AC-05. Given I open Education, When I read it, Then I see KBTU, the programme, years of study and the previous school.
+- AC-06. Given I open Education, When I read the subject list, Then every subject has a description and no grade, GPA or score is shown.
+
+US-04. As a recruiter, I want to see real projects, so that I can judge practical skills. (FR-06)
+- AC-07. Given I open Projects, When I read a project card, Then I see the problem, the stack and a link that opens the public repository in a new tab with `rel="noopener"`.
+- AC-08. Given a project is private client work, When it is shown, Then it has no link and no client names.
+
+US-05. As a visitor, I want to send a message without looking for an email address, so that contacting is easy. (FR-09, FR-10, NFR-05)
+- AC-09. Given I leave a required field empty or type an invalid email, When I press Send, Then I see an error message next to the field in the current language and the message is not sent.
+- AC-10. Given all fields are valid, When I press Send, Then my mail app opens with the subject and message filled in, and no data is stored on the server.
+
+US-06. As a visitor using only a keyboard or a screen reader, I want to navigate the site, so that I can use it without a mouse. (NFR-03, NFR-01)
+- AC-11. Given I use only the Tab key, When I move through a page, Then a "Skip to content" link appears first and every link and button has a visible focus.
+- AC-12. Given an automated accessibility scan runs on every page, When it finishes, Then it reports 0 violations.
+
+Additional criteria linked to NFRs:
+- AC-13. Given the site is deployed, When I open http://, Then the page is available over https:// with a valid certificate. (NFR-05)
+- AC-14. Given I open a URL that does not exist, When the server responds, Then I see the 404 page with links back to Home. (FR-11)
+
+## 9. Prioritized backlog (MoSCoW)
+
+| ID | Item | Priority | Story | Sprint |
+|---|---|---|---|---|
+| B-01 | Requirements, privacy, design docs | Must | all | 1 |
+| B-02 | Generate first version with bolt.new (v1) | Must | US-01 | 1 |
+| B-03 | Content JSON in 3 languages + build script | Must | US-02, US-03 | 1 |
+| B-04 | Home, Education, Projects, Life, Plans, Contact pages | Must | US-01..US-05 | 1 |
+| B-05 | Language switcher that keeps the current page | Must | US-02 | 1 |
+| B-06 | Contact form validation in 3 languages | Must | US-05 | 2 |
+| B-07 | Accessibility fixes (skip link, focus, contrast) | Must | US-06 | 2 |
+| B-08 | 404 page | Should | AC-14 | 2 |
+| B-09 | Animations with reduced-motion support | Could | US-01 | 2 |
+| B-10 | Automated tests + CI + agentic review fixes | Must | all | 2 |
+| B-11 | Deploy to InfinityFree, HTTPS, launch evidence | Must | AC-13 | 2 |
+| B-12 | Login / private area | Won't (this release) | - | - |
+
+## 10. Iterations
+
+Sprint 1 (requirements -> v1 -> structure): docs, bolt.new v1, migration to static multi-page generator, all pages in 3 languages.
+Sprint 2 (quality -> launch): validation, accessibility, tests, agentic review, fixes, deployment.
+
+Supervision checkpoints: the five teacher checkpoints from the TSIS brief were not held with me in person. Instead I ran a self-review at the end of each sprint against the same checkpoint questions. What changed after each review is recorded in section 5 of the report (iteration log).

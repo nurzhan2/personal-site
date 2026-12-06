@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant F as Contact form (contact.html)
+    participant J as form.js
+    participant M as Visitor's mail app
+
+    V->>F: type name, email, message
+    V->>F: press "Send"
+    F->>J: submit event (preventDefault)
+    J->>J: trim values, check required, email pattern, max length
+    alt any field invalid
+        J-->>F: show error text under field (current language) + aria-invalid, focus first error
+        Note over F,J: nothing leaves the browser
+    else all fields valid
+        J->>J: encodeURIComponent(subject, body)
+        J->>M: window.location = mailto:...?subject=...&body=...
+        J-->>F: show status "Your mail app should open now"
+    end
+    Note over F,M: no server request, no storage on hosting

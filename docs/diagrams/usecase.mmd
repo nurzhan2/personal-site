@@ -1,0 +1,18 @@
+flowchart LR
+    V((Visitor))
+    T((Teacher))
+    O((Owner))
+    subgraph Site["Personal website (static, kk / ru / en)"]
+      UC1([UC-1 Read introduction])
+      UC2([UC-2 Switch language on any page])
+      UC3([UC-3 View education and subjects])
+      UC4([UC-4 Open project links])
+      UC5([UC-5 Read hobbies, achievements, plans])
+      UC6([UC-6 Send message via contact form])
+      UC7([UC-7 Update content and redeploy])
+    end
+    V --- UC1 & UC2 & UC4 & UC5 & UC6
+    T --- UC3 & UC2
+    O --- UC7
+    UC6 -. include .-> UCV([Validate input])
+    UC7 -. include .-> UCB([Run build + tests])

@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant H as InfinityFree (static files)
+    participant S as main.js
+
+    V->>B: open https://nurzhan-kalmurat.freedev.app/
+    B->>H: GET /index.html
+    H-->>B: language chooser (kk / ru / en)
+    B->>S: run main.js
+    alt saved choice exists in localStorage
+        S-->>B: highlight saved language (no auto redirect)
+    else no saved choice
+        S-->>B: highlight language from navigator.language
+    end
+    V->>B: click "Қазақша"
+    B->>H: GET /kk/index.html
+    H-->>B: page with lang="kk", kk title + meta
+    V->>B: open Education, then click "English" in header
+    Note over B: switcher link already points to /en/education.html<br/>(generated at build time for the same page)
+    B->>H: GET /en/education.html
+    H-->>B: same page in English
+    B->>S: store "en" in localStorage (try/catch)
+    V->>B: open /en/missing.html
+    B->>H: GET /en/missing.html
+    H-->>B: 404 -> /404.html (3-language links back home)
