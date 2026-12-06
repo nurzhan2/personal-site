@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "lang": "en",
+    "languageName": "English",
+    "languageShort": "EN",
+    "siteName": "Nurzhan Kalmurat",
+    "baseUrl": ""
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "life": "Life",
+    "plans": "Plans",
+    "contact": "Contact",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "skipToContent": "Skip to main content"
+  },
+  "footer": {
+    "noCookies": "This website uses no cookies and no trackers.",
+    "copyright": "Nurzhan Kalmurat. All rights reserved."
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "title": "Change language",
+    "languages": {
+      "kk": "Қазақша",
+      "ru": "Русский",
+      "en": "English"
+    },
+    "pageHint": "Switching keeps you on the same page."
+  },
+  "home": {
+    "title": "Nurzhan Kalmurat — Home",
+    "metaDescription": "Personal website of Nurzhan Kalmurat, Computer Engineering and Software student at KBTU, Almaty.",
+    "heading": "Nurzhan Kalmurat",
+    "intro": "TODO: one-line intro about who you are and what you do.",
+    "photoAlt": "TODO: describe the portrait photo of Nurzhan Kalmurat.",
+    "photoCaption": "TODO: photo caption",
+    "sectionsTitle": "Explore this site",
+    "sections": [
+      { "href": "education.html", "title": "Education", "description": "My studies at KBTU and the subjects I have completed." },
+      { "href": "projects.html", "title": "Projects", "description": "Things I have built, with links to GitHub." },
+      { "href": "life.html", "title": "Life", "description": "Hobbies, achievements and activities outside university." },
+      { "href": "plans.html", "title": "Plans", "description": "Where I want to go next in study and career." },
+      { "href": "contact.html", "title": "Contact", "description": "How to reach me." }
+    ]
+  },
+  "education": {
+    "title": "Education — Nurzhan Kalmurat",
+    "metaDescription": "Education of Nurzhan Kalmurat: Computer Engineering and Software at KBTU, Almaty, 2024–2028, and completed subjects.",
+    "heading": "Education",
+    "university": {
+      "subtitle": "University",
+      "name": "Kazakh-British Technical University (KBTU), Almaty",
+      "programme": "Programme: Computer Engineering and Software, School of Information Technology and Engineering",
+      "years": "Years of study: 2024–2028"
+    },
+    "school": {
+      "subtitle": "Previous school",
+      "text": "TODO: name of your previous school and years attended."
+    },
+    "subjects": {
+      "subtitle": "Completed subjects",
+      "items": [
+        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
+        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
+        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
+        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
+        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." }
+      ]
+    }
+  },
+  "projects": {
+    "title": "Projects — Nurzhan Kalmurat",
+    "metaDescription": "Projects by Nurzhan Kalmurat: problems solved, technologies used and links to GitHub repositories.",
+    "heading": "Projects",
+    "intro": "TODO: a sentence or two about the kind of projects you like to build.",
+    "githubLink": "View on GitHub",
+    "githubProfile": "My GitHub profile",
+    "items": [
+      {
+        "name": "TODO: project name",
+        "problem": "TODO: what problem this project solves.",
+        "stack": "TODO: technologies used",
+        "url": "https://github.com/username/project"
+      },
+      {
+        "name": "TODO: project name",
+        "problem": "TODO: what problem this project solves.",
+        "stack": "TODO: technologies used",
+        "url": "https://github.com/username/project"
+      }
+    ]
+  },
+  "life": {
+    "title": "Life — Nurzhan Kalmurat",
+    "metaDescription": "Hobbies, achievements and extracurricular activities of Nurzhan Kalmurat: freestyle wrestling and swimming.",
+    "heading": "Life",
+    "hobbies": {
+      "subtitle": "Hobbies",
+      "items": [
+        { "name": "Freestyle wrestling", "description": "TODO: a sentence about your freestyle wrestling practice." },
+        { "name": "Swimming", "description": "TODO: a sentence about your swimming practice." }
+      ]
+    },
+    "achievements": {
+      "subtitle": "Achievements",
+      "items": [
+        "TODO: achievement or award, with year if you want it.",
+        "TODO: achievement or award.",
+        "TODO: achievement or award."
+      ]
+    },
+    "extracurricular": {
+      "subtitle": "Extracurricular activities",
+      "items": [
+        "TODO: club, competition, volunteering or student organisation you take part in.",
+        "TODO: activity."
+      ]
+    }
+  },
+  "plans": {
+    "title": "Plans — Nurzhan Kalmurat",
+    "metaDescription": "Future study and career plans of Nurzhan Kalmurat.",
+    "heading": "Plans",
+    "study": {
+      "subtitle": "Study",
+      "items": [
+        "TODO: a study goal for the coming years at KBTU.",
+        "TODO: another study goal, for example courses, exchange or a diploma project."
+      ]
+    },
+    "career": {
+      "subtitle": "Career",
+      "items": [
+        "TODO: the kind of work or role you are aiming for.",
+        "TODO: another career goal."
+      ]
+    }
+  },
+  "contact": {
+    "title": "Contact — Nurzhan Kalmurat",
+    "metaDescription": "Contact Nurzhan Kalmurat: form, GitHub and LinkedIn links, and privacy statement.",
+    "heading": "Contact",
+    "intro": "TODO: a short sentence inviting people to get in touch.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "namePlaceholder": "Your name",
+      "emailPlaceholder": "you@example.com",
+      "messagePlaceholder": "Write your message",
+      "submit": "Send message",
+      "sending": "Opening your email application…",
+      "successNote": "Your email application should open with the message ready to send.",
+      "nameError": "Please enter your name.",
+      "emailError": "Please enter a valid email address.",
+      "messageError": "Please write a message of at least 10 characters."
+    },
+    "links": {
+      "subtitle": "Elsewhere",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "githubUrl": "https://github.com/username",
+      "linkedinUrl": "https://www.linkedin.com/in/username"
+    },
+    "privacy": {
+      "subtitle": "Privacy",
+      "text": "This website stores no personal data and sets no cookies. The contact form does not send anything by itself: it opens a new message in your own email application, and only you decide whether to send it."
+    }
+  }
+}

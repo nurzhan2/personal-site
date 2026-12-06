@@ -1,0 +1,7 @@
+{
+  "name": "node-starter",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  }
+}
