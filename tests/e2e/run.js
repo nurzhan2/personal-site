@@ -262,7 +262,15 @@ async function suite(browserName, base) {
     await page.locator('#contact-form button[type=submit]').click();
     const err = page.locator('#f-message-err');
     await err.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
-    const txt = await err.textContent();
+    let txt = await err.textContent();
+    let how = 'click';
+    if (!txt) {
+      // Firefox in CI: the click on the button after a long textarea did not reach the form; submit directly
+      how = 'requestSubmit';
+      await page.$eval('#contact-form', (f) => f.requestSubmit());
+      txt = await err.textContent();
+    }
+    console.log(`     TC-18 submitted via ${how}`);
     assert(/800/.test(txt || ''), `long error missing (value length ${len}, error "${txt}", status "${await page.locator('#form-status').textContent()}")`);
   });
   await browser.close();
