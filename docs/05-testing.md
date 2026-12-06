@@ -12,7 +12,7 @@
 | Deployed site | real Chrome on Windows, same-origin fetch + manual | see `evidence/live-checks` | https://nurzhan-kalmurat.freedev.app |
 | Manual user test | another person on a phone | checklist in section 5 | live site |
 
-Final local run (2026-12-06): lint 0 errors · unit **21/21** pass · e2e **22/22** pass · links 55 internal, 0 broken · Lighthouse mobile 100/100/100/100 (performance, accessibility, best practices, SEO), 48 KiB total page weight.
+Final local run (2026-12-06): lint 0 errors · unit **21/21** pass · e2e **22/22** pass (Chromium) · links 55 internal, 0 broken · Lighthouse mobile 100/100/100/100 (performance, accessibility, best practices, SEO), 48 KiB total page weight.
 
 ## 2. Executed tests (more than 12)
 
@@ -44,7 +44,7 @@ Final local run (2026-12-06): lint 0 errors · unit **21/21** pass · e2e **22/2
 | TC-24 | Browser compatibility | full e2e suite on Chromium, Firefox, WebKit | CI (GitHub Actions) | see CI run on `main` |
 | TC-25 | Deployed site | http→https redirect, valid certificate, UTF-8 Kazakh on host, 20/20 URLs 200, security headers present | live, real Chrome | Pass |
 | TC-26 | Performance | Lighthouse mobile ≥ 90, weight < 500 KB | Lighthouse | Pass (100, 48 KiB) |
-| TC-27 | Usability | manual test by another person on a phone | manual | see section 5 |
+| TC-27 | Usability | manual test by 2 other people on their phones | manual | Pass (score 5/5; 1 visual defect D-11 fixed) |
 
 ## 3. Requirements traceability (every acceptance criterion → test → result)
 
@@ -81,6 +81,7 @@ NFR coverage: NFR-01 TC-05 · NFR-02 TC-02 · NFR-03 TC-10/11/15 · NFR-04 TC-20
 | D-08 | agentic review R-3 | navigation invisible on mobile without JavaScript | hide menu only when `.js` is present `8e51995` | TC-16 Pass |
 | D-09 | agentic review R-4 | English word "Email" on kk/ru pages | `ui.email` in content `3cf44fc` | unit Pass |
 | D-10 | test-design agent (edge case 3) | 1000-char Cyrillic message → ~6000-char mailto URL, cut by some mail apps | limit 800 + length test `3cf44fc` | TC-18, TC-21 Pass |
+| D-11 | manual user test (tester D.) | "the photo is not in the frame": the offset decorative frame looked like a layout bug on a phone | even frame with padding around the photo | re-checked on 375 px screenshot, TC-05/TC-15 Pass |
 
 ## 5. Manual user test (with another person)
 
@@ -91,7 +92,17 @@ Checklist sent to the tester (Telegram, on their own phone, live URL):
 4. What is inconvenient or broken?
 5. Score 1–5.
 
-Result: _to be filled with the tester's real answers (name / date / answers / what I changed)._
+Testers: two classmates (first names in the report only, not in the public repo), 2026-12-06 18:50–18:59, own phones, live URL, via Telegram.
+
+| Question | Tester D. | Tester A. |
+|---|---|---|
+| 1. Clear in 30 s who I am? | yes | "all good" (no detailed answers) |
+| 2. Same page after switching to Kazakh on Projects? | yes ("yes, the language switched") | – |
+| 3. Contact errors clear? | yes | – |
+| 4. Inconvenient / broken? | "the photo is not in the frame" | – |
+| 5. Score | 5 / 5 | – |
+
+What I changed: D-11 — the photo frame on the home page (an offset frame that looked like a bug on mobile) was replaced by an even frame. Evidence: chat screenshots in the report (cropped to the test messages).
 
 ## 6. Security and dependability review
 
@@ -110,4 +121,4 @@ Result: _to be filled with the tester's real answers (name / date / answers / wh
 
 Threat model (short): **assets** — my personal data and reputation, the hosting account, the GitHub account; **trust boundaries** — visitor browser ↔ InfinityFree server, me ↔ AI tools, GitHub ↔ hosting; **attack surfaces** — contact form input, URLs, uploaded files, my accounts; **likely misuse** — spam to my email, defacement after account takeover, harvesting personal data, prompt injection into AI tools through copied content. Controls: no server code, CSP, escaped output, minimal personal data, unique passwords + 2FA, AI tools got only public data and read-only review rights.
 
-Release decision: **GO** — all automated and live checks pass. The privacy defect D-06 was also removed from Git history: the owner rewrote history with `git filter-branch` and force-pushed (the old commit hashes in early screenshots no longer exist). Remaining condition: manual user test answers are recorded in section 5.
+Release decision: **GO** — all automated and live checks pass. The privacy defect D-06 was also removed from Git history: the owner rewrote history with `git filter-branch` and force-pushed (the old commit hashes in early screenshots no longer exist). Manual user test answers are recorded in section 5 and the one defect found (D-11) was fixed.

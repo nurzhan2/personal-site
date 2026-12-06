@@ -105,12 +105,11 @@ main:focus { outline: none; }
 /* hero */
 .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .hero__role { font: 600 .95rem var(--mono); color: var(--accent); margin-bottom: 1.2rem; }
-.hero__photo { margin: 0; justify-self: end; width: min(100%, 380px); position: relative; }
-.hero__photo::before {
-  content: ""; position: absolute; inset: 14px -14px -14px 14px;
-  border: 2px solid var(--ink); border-radius: var(--radius);
+.hero__photo {
+  margin: 0; justify-self: end; width: min(100%, 380px);
+  padding: 10px; border: 2px solid var(--ink); border-radius: calc(var(--radius) + 10px); background: var(--card);
 }
-.hero__photo img { position: relative; border-radius: var(--radius); filter: saturate(.9); }
+.hero__photo img { border-radius: var(--radius); filter: saturate(.9); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
 
 .btn {
