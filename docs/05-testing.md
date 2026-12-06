@@ -59,9 +59,9 @@ Final local run (2026-12-06): lint 0 errors · unit **21/21** pass · e2e **22/2
 | AC-05 | Education: KBTU, programme, years, previous school | TC-01 (page loads), manual content check, TC-27 | Pass |
 | AC-06 | Subjects with descriptions, no grades | TC-19, TC-20 | Pass |
 | AC-07 | Project cards: problem, stack, safe new-tab link | TC-07 | Pass |
-| AC-08 | Private client work: no link, no names | unit check of content (no `<a>` in private list) + manual review | Pass |
+| AC-08 | Private client work: no link, no names | built HTML checked (0 `<a>` in the private list, all 3 languages) + manual review of the text | Pass |
 | AC-09 | Invalid input → error in current language, not sent | TC-08, TC-09, TC-18, TC-21 | Pass |
-| AC-10 | Valid → mail app with subject + message, nothing stored | TC-09, TC-21 | Pass (mail app opening checked manually on Windows) |
+| AC-10 | Valid → mail app with subject + message, nothing stored | TC-09, TC-21 | Pass for the mailto link and "nothing sent to the server"; opening a real desktop mail app was not tested (limitation) |
 | AC-11 | Keyboard: skip link first, visible focus | TC-10, TC-11 | Pass |
 | AC-12 | Automated a11y scan: 0 violations | TC-11, TC-15, TC-26 | Pass |
 | AC-13 | http → https with valid certificate | TC-25 | Pass |
@@ -122,6 +122,6 @@ What I changed: D-11 — the photo frame on the home page (an offset frame that 
 | Graceful failure | No-JS works (TC-16), blocked storage works (TC-17), 404 page, IntersectionObserver fallback | e2e |
 | Backup | Source in GitHub (public), release tag `v1.0`, `release.zip` of `dist/` attached to the tag; hosting content can be restored by one upload | README |
 
-Threat model (short): **assets** — my personal data and reputation, the hosting account, the GitHub account; **trust boundaries** — visitor browser ↔ InfinityFree server, me ↔ AI tools, GitHub ↔ hosting; **attack surfaces** — contact form input, URLs, uploaded files, my accounts; **likely misuse** — spam to my email, defacement after account takeover, harvesting personal data, prompt injection into AI tools through copied content. Controls: no server code, CSP, escaped output, minimal personal data, unique passwords + 2FA, AI tools got only public data and read-only review rights.
+Threat model (short): **assets** — my personal data and reputation, the hosting account, the GitHub account; **trust boundaries** — visitor browser ↔ InfinityFree server, me ↔ AI tools, GitHub ↔ hosting; **attack surfaces** — contact form input, URLs, uploaded files, my accounts; **likely misuse** — spam to my email, defacement after account takeover, harvesting personal data, prompt injection into AI tools through copied content. Controls: no server code, CSP, escaped output, minimal personal data, unique passwords (2FA recommended), AI tools got only public data and read-only review rights.
 
 Release decision: **GO** — all automated and live checks pass. The privacy defect D-06 was also removed from Git history: the owner rewrote history with `git filter-branch` and force-pushed (the old commit hashes in early screenshots no longer exist). Manual user test answers are recorded in section 5 and the one defect found (D-11) was fixed.

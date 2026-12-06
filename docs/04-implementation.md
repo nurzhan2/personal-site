@@ -31,5 +31,5 @@ Removed from bolt v1: all `TODO` placeholder texts, the placeholder email `nurzh
 - All essential content, navigation labels, buttons, form labels, validation messages, footer, 404 text, `<title>` and meta description exist in Kazakh, Russian and English (unit test TC-19 compares the key structure and flags untranslated strings).
 - The language switcher is in the header of every page and links to the **same page** in the other language (TC-03: 36 switches pass). The current language is marked with `aria-current` and colour.
 - `<html lang="kk|ru|en">`, UTF-8 (`meta charset`, `AddDefaultCharset UTF-8` in `.htaccess`), `hreflang` alternates + `x-default`, `og:locale`.
-- Kazakh letters checked on the deployed site (TC-04, TC-25). Translations: English master written by me, Russian and Kazakh drafted with AI help, then reviewed by me (I am a native speaker of both). Consistent terms: "бэкенд-әзірлеуші", "ЖИ" (жасанды интеллект), "ҚБТУ".
+- Kazakh letters checked on the deployed site (TC-04, TC-25). Translations: English master written by me, Russian and Kazakh drafted with AI help, then reviewed by me. Consistent terms: "бэкенд-әзірлеуші", "ЖИ" (жасанды интеллект), "ҚБТУ".
 - The root page lets visitors choose; the last choice is only highlighted (no forced redirect, so search engines and visitors always reach every language).
