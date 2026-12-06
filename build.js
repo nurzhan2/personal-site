@@ -32,7 +32,7 @@ function ver(rel) {
   return require('crypto').createHash('sha1').update(buf).digest('hex').slice(0, 8);
 }
 
-function head({ lang, title, description, prefix, extra = '' }) {
+function head({ title, description, prefix, extra = '' }) {
   return `<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -241,7 +241,7 @@ function layout(c, page, body) {
   if (page === 'contact') og.push(`<script src="../assets/form.js?v=${ver('assets/form.js')}" defer></script>`);
   return `<!DOCTYPE html>
 <html lang="${c.lang}">
-${head({ lang: c.lang, title: p.title, description: p.description, prefix: '../', extra: og.join('\n  ') })}
+${head({ title: p.title, description: p.description, prefix: '../', extra: og.join('\n  ') })}
 <body data-page="${page}">
 <a class="skip" href="#main">${esc(c.ui.skip)}</a>
 ${header(c, page)}
@@ -263,7 +263,7 @@ function rootPage(all) {
     .join('');
   return `<!DOCTYPE html>
 <html lang="kk">
-${head({ lang: 'kk', title: site.root.title, description: site.root.description, prefix: '', extra: [`<link rel="canonical" href="${site.url}/">`, ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/index.html">`), `<link rel="alternate" hreflang="x-default" href="${site.url}/">`].join('\n  ') })}
+${head({ title: site.root.title, description: site.root.description, prefix: '', extra: [`<link rel="canonical" href="${site.url}/">`, ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/index.html">`), `<link rel="alternate" hreflang="x-default" href="${site.url}/">`].join('\n  ') })}
 <body class="root">
 <main id="main" class="wrap root__main">
   <p class="logo"><span class="logo__mark" aria-hidden="true">NK</span></p>
