@@ -3,7 +3,7 @@
 
   // Mobile menu toggle
   var toggle = document.querySelector('.menu-toggle');
-  var navList = document.getElementById('nav-menu');
+  var navList = document.getElementById('site-menu');
   if (toggle && navList) {
     toggle.addEventListener('click', function () {
       var open = navList.classList.toggle('is-open');

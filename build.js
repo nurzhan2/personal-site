@@ -53,7 +53,7 @@ function buildNav(c, pageId) {
           <span class="menu-toggle-label-close" hidden>${escapeHtml(c.nav.menuClose)}</span>
         </button>`;
   const links = [
-    navLink('../index.html', c.nav.home, false),
+    navLink('index.html', c.nav.home, pageId === 'index'),
     navLink('education.html', c.nav.education, pageId === 'education'),
     navLink('projects.html', c.nav.projects, pageId === 'projects'),
     navLink('life.html', c.nav.life, pageId === 'life'),
