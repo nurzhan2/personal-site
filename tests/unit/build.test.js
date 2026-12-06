@@ -43,9 +43,34 @@ test('Kazakh content really uses Kazakh letters', () => {
   assert.match(JSON.stringify(content.kk), /[әғқңөұүһі]/);
 });
 
+function leaves(obj, prefix = '') {
+  return Object.entries(obj).flatMap(([k, v]) => (v && typeof v === 'object' ? leaves(v, `${prefix}${k}.`) : [[`${prefix}${k}`, v]]));
+}
+
+test('kk and ru are translated, not copies of en (brand names allowed)', () => {
+  const same = new Set(['lang', 'ui.email']);
+  const brand = /^(Who Wants an Offer\?|Software Engineering \(CSCI2208\)|20\d\d( – 20\d\d)?|Python, FastAPI, PostgreSQL, Java|Статистика|Философия)$/;
+  const en = Object.fromEntries(leaves(content.en));
+  for (const l of ['kk', 'ru']) {
+    const copies = leaves(content[l]).filter(([k, v]) => k !== 'lang' && !same.has(k) && v === en[k] && !brand.test(v));
+    assert.deepStrictEqual(copies, [], `${l}: untranslated strings`);
+  }
+});
+
+test('no Latin letters mixed inside Cyrillic words (copy-paste look-alikes)', () => {
+  for (const l of ['kk', 'ru']) {
+    const bad = JSON.stringify(content[l]).match(/[а-яәғқңөұүһіё][a-z]+[а-яәғқңөұүһіё]|[a-z][а-яәғқңөұүһіё]+[a-z]/gi) || [];
+    assert.deepStrictEqual(bad, [], `${l}: mixed-script words`);
+  }
+});
+
 test('privacy: no grades, GPA, student ID, birth date or phone in the built site', () => {
   const html = fs.readdirSync(DIST, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => fs.readFileSync(path.join(DIST, f), 'utf8')).join('\n');
-  assert.ok(!/GPA|\+7\s?\(?7\d{2}/i.test(html));
+  // format patterns only: the real values must never be written into this public repo
+  assert.ok(!/GPA/i.test(html), 'GPA');
+  assert.ok(!/\b\d{2}[A-Z]\d{6}\b/.test(html), 'student ID format');
+  assert.ok(!/\b(19|20)\d{2}-\d{2}-\d{2}\b|\b\d{2}\.\d{2}\.(19|20)\d{2}\b/.test(html), 'full date (birth date)');
+  assert.ok(!/\+7[\s(-]*7\d{2}|\b8\s?\(?7\d{2}\)?\s?\d{3}/.test(html), 'KZ phone number');
   assert.ok(!/\b\d{2}\.\d{2}\s?(points|баллов|балл)/i.test(html));
 });
 
@@ -70,11 +95,38 @@ test('every page: right lang, one h1, own title, charset, switcher keeps the sam
   }
 });
 
-test('external links open safely in a new tab', () => {
-  const html = fs.readFileSync(path.join(DIST, 'en', 'projects.html'), 'utf8');
-  const ext = html.match(/<a [^>]*href="https:[^"]*"[^>]*>/g) || [];
-  assert.ok(ext.length >= 6);
-  for (const a of ext) assert.match(a, /rel="noopener noreferrer"/);
+const allHtml = () => fs.readdirSync(DIST, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => [f, fs.readFileSync(path.join(DIST, f), 'utf8')]);
+
+test('external links on every page open safely in a new tab', () => {
+  let n = 0;
+  for (const [f, html] of allHtml()) {
+    for (const a of html.match(/<a [^>]*href="https?:[^"]*"[^>]*>/g) || []) {
+      n++;
+      assert.match(a, /target="_blank"/, f);
+      assert.match(a, /rel="noopener noreferrer"/, f);
+    }
+  }
+  assert.ok(n >= 40, `only ${n} external links checked`);
+});
+
+test('every page has CSP meta; content pages have canonical, 3 hreflang + x-default, og:locale', () => {
+  for (const [f, html] of allHtml()) {
+    assert.match(html, /http-equiv="Content-Security-Policy" content="default-src 'self';[^"]*object-src 'none'/, f);
+    if (f === '404.html') continue;
+    assert.match(html, /<link rel="canonical" href="https:\/\/nurzhan-kalmurat\.freedev\.app\//, f);
+    for (const l of ['kk', 'ru', 'en', 'x-default']) assert.ok(html.includes(`hreflang="${l}"`), `${f} ${l}`);
+    if (f !== 'index.html') assert.match(html, /property="og:locale" content="(kk_KZ|ru_KZ|en_US)"/, f);
+  }
+});
+
+test('.htaccess: https redirect, custom 404, utf-8, no directory listing', () => {
+  const h = fs.readFileSync(path.join(DIST, '.htaccess'), 'utf8');
+  for (const rule of ['X-Forwarded-Proto', 'ErrorDocument 404 /404.html', 'AddDefaultCharset UTF-8', 'Options -Indexes', "frame-ancestors 'none'"]) assert.ok(h.includes(rule), rule);
+});
+
+test('no visible English UI word "Email" hard-coded outside content', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
+  assert.ok(!/>Email</.test(src));
 });
 
 test('every image has non-empty alt text', () => {
