@@ -258,8 +258,12 @@ async function suite(browserName, base) {
     await page.fill('#f-name', 'Тест');
     await page.fill('#f-email', 'test@mail.kz');
     await page.fill('#f-message', 'ә'.repeat(801));
-    await page.click('#contact-form button[type=submit]');
-    assert(/800/.test(await page.locator('#f-message-err').innerText()), 'long error missing');
+    const len = await page.$eval('#f-message', (t) => t.value.length);
+    await page.locator('#contact-form button[type=submit]').click();
+    const err = page.locator('#f-message-err');
+    await err.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+    const txt = await err.textContent();
+    assert(/800/.test(txt || ''), `long error missing (value length ${len}, error "${txt}", status "${await page.locator('#form-status').textContent()}")`);
   });
   await browser.close();
 }
