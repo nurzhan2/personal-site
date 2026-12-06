@@ -1,174 +1,170 @@
 {
-  "meta": {
-    "lang": "en",
-    "languageName": "English",
-    "languageShort": "EN",
-    "siteName": "Nurzhan Kalmurat",
-    "baseUrl": ""
+  "lang": "en",
+  "ui": {
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "navLabel": "Main navigation",
+    "langLabel": "Language",
+    "role": "Software engineering student · backend developer",
+    "footer": "No cookies, no trackers. Content is written and checked by me.",
+    "source": "Source code",
+    "privacyLink": "Privacy",
+    "newTab": "opens in a new tab"
   },
   "nav": {
-    "home": "Home",
+    "index": "Home",
     "education": "Education",
     "projects": "Projects",
     "life": "Life",
     "plans": "Plans",
-    "contact": "Contact",
-    "menuOpen": "Open menu",
-    "menuClose": "Close menu",
-    "skipToContent": "Skip to main content"
+    "contact": "Contact"
   },
-  "footer": {
-    "noCookies": "This website uses no cookies and no trackers.",
-    "copyright": "Nurzhan Kalmurat. All rights reserved."
-  },
-  "languageSwitcher": {
-    "label": "Language",
-    "title": "Change language",
-    "languages": {
-      "kk": "Қазақша",
-      "ru": "Русский",
-      "en": "English"
-    },
-    "pageHint": "Switching keeps you on the same page."
-  },
-  "home": {
-    "title": "Nurzhan Kalmurat — Home",
-    "metaDescription": "Personal website of Nurzhan Kalmurat, Computer Engineering and Software student at KBTU, Almaty.",
-    "heading": "Nurzhan Kalmurat",
-    "intro": "TODO: one-line intro about who you are and what you do.",
-    "photoAlt": "TODO: describe the portrait photo of Nurzhan Kalmurat.",
-    "photoCaption": "TODO: photo caption",
-    "sectionsTitle": "Explore this site",
-    "sections": [
-      { "href": "education.html", "title": "Education", "description": "My studies at KBTU and the subjects I have completed." },
-      { "href": "projects.html", "title": "Projects", "description": "Things I have built, with links to GitHub." },
-      { "href": "life.html", "title": "Life", "description": "Hobbies, achievements and activities outside university." },
-      { "href": "plans.html", "title": "Plans", "description": "Where I want to go next in study and career." },
-      { "href": "contact.html", "title": "Contact", "description": "How to reach me." }
-    ]
-  },
-  "education": {
-    "title": "Education — Nurzhan Kalmurat",
-    "metaDescription": "Education of Nurzhan Kalmurat: Computer Engineering and Software at KBTU, Almaty, 2024–2028, and completed subjects.",
-    "heading": "Education",
-    "university": {
-      "subtitle": "University",
-      "name": "Kazakh-British Technical University (KBTU), Almaty",
-      "programme": "Programme: Computer Engineering and Software, School of Information Technology and Engineering",
-      "years": "Years of study: 2024–2028"
-    },
-    "school": {
-      "subtitle": "Previous school",
-      "text": "TODO: name of your previous school and years attended."
-    },
-    "subjects": {
-      "subtitle": "Completed subjects",
-      "items": [
-        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
-        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
-        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
-        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." },
-        { "name": "TODO: subject name", "description": "TODO: one-sentence description of the subject." }
-      ]
-    }
-  },
-  "projects": {
-    "title": "Projects — Nurzhan Kalmurat",
-    "metaDescription": "Projects by Nurzhan Kalmurat: problems solved, technologies used and links to GitHub repositories.",
-    "heading": "Projects",
-    "intro": "TODO: a sentence or two about the kind of projects you like to build.",
-    "githubLink": "View on GitHub",
-    "githubProfile": "My GitHub profile",
-    "items": [
-      {
-        "name": "TODO: project name",
-        "problem": "TODO: what problem this project solves.",
-        "stack": "TODO: technologies used",
-        "url": "https://github.com/username/project"
-      },
-      {
-        "name": "TODO: project name",
-        "problem": "TODO: what problem this project solves.",
-        "stack": "TODO: technologies used",
-        "url": "https://github.com/username/project"
+  "pages": {
+    "index": {
+      "title": "Nurzhan Kalmurat — student and backend developer",
+      "description": "Personal website of Nurzhan Kalmurat, 3rd-year Computer Engineering and Software student at KBTU in Almaty and backend developer.",
+      "kicker": "Almaty · KBTU · since 2024",
+      "h1": "Nurzhan Kalmurat",
+      "intro": "I am a third-year student at Kazakh-British Technical University and a backend developer. I build web services and AI tools that real people use, and I care that they are tested and safe.",
+      "photoAlt": "Portrait of Nurzhan Kalmurat in a dark jacket and white T-shirt on a grey background",
+      "ctaProjects": "See my projects",
+      "ctaContact": "Write to me",
+      "factsTitle": "In short",
+      "facts": [
+        { "k": "Study", "v": "Computer Engineering and Software, KBTU, 3rd year" },
+        { "k": "Work", "v": "Full-stack developer at Qorsa web studio" },
+        { "k": "Main stack", "v": "Python, FastAPI, PostgreSQL, Java" },
+        { "k": "Languages", "v": "Kazakh, Russian, English" }
+      ],
+      "cardsTitle": "What you will find here",
+      "cards": {
+        "education": "University, school and the subjects I have completed.",
+        "projects": "Things I built, with links to the code.",
+        "life": "Sport, achievements and what I do outside classes.",
+        "plans": "Where I want to be after graduation."
       }
-    ]
-  },
-  "life": {
-    "title": "Life — Nurzhan Kalmurat",
-    "metaDescription": "Hobbies, achievements and extracurricular activities of Nurzhan Kalmurat: freestyle wrestling and swimming.",
-    "heading": "Life",
-    "hobbies": {
-      "subtitle": "Hobbies",
-      "items": [
-        { "name": "Freestyle wrestling", "description": "TODO: a sentence about your freestyle wrestling practice." },
-        { "name": "Swimming", "description": "TODO: a sentence about your swimming practice." }
+    },
+    "education": {
+      "title": "Education — Nurzhan Kalmurat",
+      "description": "Education of Nurzhan Kalmurat: Computer Engineering and Software at KBTU (2024–2028), previous school and completed subjects.",
+      "h1": "Education",
+      "lead": "I study engineering and software at KBTU. Below are my programme, my school and the subjects I have already completed.",
+      "uniTitle": "University",
+      "uni": {
+        "name": "Kazakh-British Technical University (KBTU), Almaty",
+        "school": "School of Information Technology and Engineering",
+        "programme": "Programme: Computer Engineering and Software (Bachelor)",
+        "years": "2024 – 2028 (expected), now in year 3",
+        "lang": "Language of study: English"
+      },
+      "schoolTitle": "Before KBTU",
+      "school": {
+        "name": "Secondary school, Kazakhstan",
+        "years": "Finished in 2024",
+        "note": "At school I liked mathematics and computers most, and this is why I chose engineering."
+      },
+      "subjectsTitle": "Completed subjects",
+      "subjectsNote": "Selected subjects from my first two years. I list what each subject taught me, not grades.",
+      "subjects": [
+        { "name": "Principles of Programming I and II", "text": "My base in programming: variables, functions, data structures, files and first object-oriented programs." },
+        { "name": "Discrete Structures", "text": "Logic, sets, graphs and counting — the mathematics behind algorithms and databases." },
+        { "name": "Calculus 1 and 2", "text": "Limits, derivatives, integrals and series, used later in physics and machine learning." },
+        { "name": "Linear Algebra for Engineers", "text": "Vectors, matrices and systems of equations, the language of graphics and ML models." },
+        { "name": "Algorithms and Data Structures", "text": "Sorting, trees, graphs, dynamic programming and how to measure complexity." },
+        { "name": "Databases", "text": "Relational modelling, SQL, normal forms, indexes and transactions." },
+        { "name": "Object-Oriented Programming and Design", "text": "Classes, interfaces, design principles and UML for building larger programs." },
+        { "name": "Operating Systems and System Programming", "text": "Processes, threads, memory, file systems and writing programs close to the OS." },
+        { "name": "Web Development", "text": "HTML, CSS, JavaScript and server-side basics for building web applications." },
+        { "name": "Introduction to Machine Learning", "text": "Regression, classification, model evaluation and working with data in Python." },
+        { "name": "Statistics", "text": "Probability, distributions, estimation and hypothesis testing." },
+        { "name": "Physics I", "text": "Mechanics and the habit of building a model before calculating." },
+        { "name": "Information and Communication Technologies", "text": "Computer networks, the internet, cloud services and information security basics." },
+        { "name": "History of Kazakhstan", "text": "The history of my country from ancient times to independence." }
+      ],
+      "nowTitle": "Studying this semester",
+      "now": ["Software Engineering (CSCI2208)", "Computer Architecture", "Differential Equations", "Data Collection and Preparation", "Foundations of Electrical Engineering I", "ICPC programming", "Philosophy"]
+    },
+    "projects": {
+      "title": "Projects — Nurzhan Kalmurat",
+      "description": "Projects by Nurzhan Kalmurat: AI agents, backend services, a VR trainer and this website, with links to public code.",
+      "h1": "Projects",
+      "lead": "Most of my work is backend code for services that talk to real customers. The model never decides prices or facts — they come from code and the database.",
+      "code": "Code on GitHub",
+      "items": {
+        "sales": { "title": "LLM sales agent", "text": "An assistant that answers customer questions for a leisure complex. Prices come from a pricing engine and free slots from the booking system; difficult cases go to a human manager." },
+        "voice": { "title": "Voice ordering agent", "text": "A phone agent that takes food delivery orders in Russian and sends them to the kitchen board." },
+        "offer": { "title": "Who Wants an Offer?", "text": "A job-search tool: it reads a CV, ranks vacancies and drafts cover letters. It applies only after the person confirms." },
+        "leads": { "title": "B2B lead pipeline", "text": "Python workers collect public company data; a Java core removes duplicates, scores leads and sends the best ones to a CRM." },
+        "vr": { "title": "Tactical medicine VR trainer", "text": "A VR trainer for first aid in combat conditions on Meta Quest 3S, with scenarios and a score at the end. Shown at the Satbayev University open day." },
+        "site": { "title": "This website", "text": "Built for the KBTU Software Engineering course: requirements, UML, tests, AI-assisted coding and agentic code review." }
+      },
+      "privateTitle": "Client work without public code",
+      "private": [
+        "Automated reporting for a district heating company (metering data and 1C).",
+        "A Telegram AI assistant for a client, moved to a cheaper self-hosted model gateway."
       ]
     },
-    "achievements": {
-      "subtitle": "Achievements",
-      "items": [
-        "TODO: achievement or award, with year if you want it.",
-        "TODO: achievement or award.",
-        "TODO: achievement or award."
+    "life": {
+      "title": "Life — Nurzhan Kalmurat",
+      "description": "Hobbies, achievements and extracurricular activities of Nurzhan Kalmurat: freestyle wrestling, swimming, ICPC, state scholarship.",
+      "h1": "Life outside lectures",
+      "lead": "Sport keeps me calm, competitions keep me sharp, and real projects teach me what courses cannot.",
+      "hobbiesTitle": "Hobbies",
+      "hobbies": [
+        { "name": "Freestyle wrestling", "text": "I train regularly. Wrestling taught me discipline and how to keep going when I am tired." },
+        { "name": "Swimming", "text": "My way to recover after training and long days at the computer." },
+        { "name": "Electronics and 3D printing", "text": "I build small Arduino devices and print parts for them on a 3D printer." }
+      ],
+      "achTitle": "Achievements",
+      "achievements": [
+        { "year": "2026", "text": "Received the state scholarship at KBTU." },
+        { "year": "2026", "text": "Took part in ICPC (International Collegiate Programming Contest) with a team of three students." },
+        { "year": "2026", "text": "Presented my VR first-aid trainer at the Satbayev University open day." }
+      ],
+      "extraTitle": "Extracurricular activities",
+      "extra": [
+        { "name": "ICPC training", "text": "Weekly practice in algorithms with my team and our coach." },
+        { "name": "Work at Qorsa web studio", "text": "More than a year as a full-stack developer: websites, bots and backend services for clients." },
+        { "name": "Own projects", "text": "AI agents and tools that I build and publish on GitHub." }
       ]
     },
-    "extracurricular": {
-      "subtitle": "Extracurricular activities",
-      "items": [
-        "TODO: club, competition, volunteering or student organisation you take part in.",
-        "TODO: activity."
+    "plans": {
+      "title": "Plans — Nurzhan Kalmurat",
+      "description": "Future study and career plans of Nurzhan Kalmurat: graduate from KBTU in 2028, grow as a backend and AI engineer.",
+      "h1": "Plans",
+      "lead": "These are my goals, not results. I will update this page when they change.",
+      "steps": [
+        { "when": "2026 – 2027", "title": "Stronger fundamentals", "text": "Improve algorithms through ICPC and practice in Java, learn Spring Boot deeper, and finish the core engineering courses." },
+        { "when": "2027", "title": "Internship", "text": "Get a backend or AI engineering internship in a large technology company in Kazakhstan." },
+        { "when": "2028", "title": "Bachelor's degree", "text": "Graduate from KBTU with a final project about reliable AI agents for business." },
+        { "when": "After 2028", "title": "Own engineering studio", "text": "Work as a backend engineer and later open my own small studio for AI automation for Kazakh businesses." }
       ]
+    },
+    "contact": {
+      "title": "Contact — Nurzhan Kalmurat",
+      "description": "Contact Nurzhan Kalmurat: send a message, or find him on GitHub and LinkedIn.",
+      "h1": "Contact",
+      "lead": "Write to me about study, internships or a project. The form opens your own mail app — nothing is sent to this server.",
+      "form": {
+        "name": "Your name",
+        "email": "Your email",
+        "message": "Message",
+        "send": "Open in my mail app",
+        "required": "Required",
+        "errName": "Please write your name.",
+        "errEmail": "Please write an email like name@example.com.",
+        "errShort": "The message is too short — at least 10 characters.",
+        "errLong": "The message is too long — at most 1000 characters.",
+        "ok": "Your mail app should open now. If it does not, use the links below.",
+        "subject": "Message from the website"
+      },
+      "linksTitle": "Professional links",
+      "privacyTitle": "Privacy",
+      "privacy": "This site does not use cookies, analytics or trackers. The contact form does not send or store anything on this server: it only opens your own email app with the text you typed. I publish only information I chose to share; grades, documents and private contacts are not published."
     }
   },
-  "plans": {
-    "title": "Plans — Nurzhan Kalmurat",
-    "metaDescription": "Future study and career plans of Nurzhan Kalmurat.",
-    "heading": "Plans",
-    "study": {
-      "subtitle": "Study",
-      "items": [
-        "TODO: a study goal for the coming years at KBTU.",
-        "TODO: another study goal, for example courses, exchange or a diploma project."
-      ]
-    },
-    "career": {
-      "subtitle": "Career",
-      "items": [
-        "TODO: the kind of work or role you are aiming for.",
-        "TODO: another career goal."
-      ]
-    }
-  },
-  "contact": {
-    "title": "Contact — Nurzhan Kalmurat",
-    "metaDescription": "Contact Nurzhan Kalmurat: form, GitHub and LinkedIn links, and privacy statement.",
-    "heading": "Contact",
-    "intro": "TODO: a short sentence inviting people to get in touch.",
-    "form": {
-      "name": "Name",
-      "email": "Email",
-      "message": "Message",
-      "namePlaceholder": "Your name",
-      "emailPlaceholder": "you@example.com",
-      "messagePlaceholder": "Write your message",
-      "submit": "Send message",
-      "sending": "Opening your email application…",
-      "successNote": "Your email application should open with the message ready to send.",
-      "nameError": "Please enter your name.",
-      "emailError": "Please enter a valid email address.",
-      "messageError": "Please write a message of at least 10 characters."
-    },
-    "links": {
-      "subtitle": "Elsewhere",
-      "github": "GitHub",
-      "linkedin": "LinkedIn",
-      "githubUrl": "https://github.com/username",
-      "linkedinUrl": "https://www.linkedin.com/in/username"
-    },
-    "privacy": {
-      "subtitle": "Privacy",
-      "text": "This website stores no personal data and sets no cookies. The contact form does not send anything by itself: it opens a new message in your own email application, and only you decide whether to send it."
-    }
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Go back to the home page:"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "url": "https://nurzhan-kalmurat.freedev.app",
+  "email": "kalmuratnurzhan@gmail.com",
+  "github": "https://github.com/nurzhan2",
+  "linkedin": "https://www.linkedin.com/in/kalmuratnurzhan/",
+  "repo": "https://github.com/nurzhan2/personal-site",
+  "langs": [
+    { "code": "kk", "label": "Қазақша", "short": "ҚАЗ" },
+    { "code": "ru", "label": "Русский", "short": "РУС" },
+    { "code": "en", "label": "English", "short": "ENG" }
+  ],
+  "pages": ["index", "education", "projects", "life", "plans", "contact"],
+  "projects": [
+    { "id": "sales", "repo": "https://github.com/nurzhan2/llm-sales-agent", "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "LLM"] },
+    { "id": "voice", "repo": "https://github.com/nurzhan2/voice-ordering-agent", "stack": ["Python", "LiveKit Agents", "FastAPI", "PostgreSQL"] },
+    { "id": "offer", "repo": "https://github.com/nurzhan2/who-wants-an-offer", "stack": ["FastAPI", "pgvector", "React", "Playwright"] },
+    { "id": "leads", "repo": "https://github.com/nurzhan2/b2b-lead-pipeline", "stack": ["Java 21", "Spring Boot", "Python asyncio", "PostgreSQL"] },
+    { "id": "vr", "repo": "https://github.com/nurzhan2/TacticalMedicine", "stack": ["Unity 6", "C#", "OpenXR", "Meta Quest 3S"] },
+    { "id": "site", "repo": "https://github.com/nurzhan2/personal-site", "stack": ["HTML", "CSS", "JavaScript", "Node.js build"] }
+  ]
+}

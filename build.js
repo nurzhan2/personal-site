@@ -1,30 +1,19 @@
-/*
- * Static site builder: reads content/<lang>.json + template/page.html and
- * writes translated pages into dist/<lang>/. No dependencies.
- * Usage: node build.js
- */
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const CONTENT_DIR = path.join(ROOT, 'content');
-const TEMPLATE_DIR = path.join(ROOT, 'template');
-const DIST_DIR = path.join(ROOT, 'dist');
-const PAGES = ['index', 'education', 'projects', 'life', 'plans', 'contact'];
-const LANGS = ['kk', 'ru', 'en'];
+const DIST = path.join(ROOT, 'dist');
 
-function readJson(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+const site = readJson('content/site.json');
+const LANGS = site.langs.map((l) => l.code);
+
+function readJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
 
-function readFile(file) {
-  return fs.readFileSync(file, 'utf8');
-}
-
-// Very small HTML escaper for text coming from the JSON content files.
-function escapeHtml(value) {
+function esc(value) {
   return String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -33,301 +22,311 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function tag(tagName, attrs, children) {
-  return `<${tagName}${Object.entries(attrs || {})
-    .filter(([, v]) => v !== undefined && v !== null && v !== '')
-    .map(([k, v]) => ` ${k}="${escapeHtml(v)}"`)
-    .join('')}>${(children || []).join('')}</${tagName}>`;
+const file = (page) => `${page}.html`;
+
+// <a> to another site: new tab + hidden hint for screen readers
+function ext(href, label, c, cls) {
+  return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="sr-only"> (${esc(c.ui.newTab)})</span></a>`;
 }
 
-function navLink(href, label, current) {
-  const attrs = current
-    ? { href, 'aria-current': 'page' }
-    : { href };
-  return `        <li>${tag('a', attrs, [escapeHtml(label)])}</li>`;
-}
-
-function buildNav(c, pageId) {
-  const toggle = `        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-          <span class="menu-toggle-label-open">${escapeHtml(c.nav.menuOpen)}</span>
-          <span class="menu-toggle-label-close" hidden>${escapeHtml(c.nav.menuClose)}</span>
-        </button>`;
-  const links = [
-    navLink('index.html', c.nav.home, pageId === 'index'),
-    navLink('education.html', c.nav.education, pageId === 'education'),
-    navLink('projects.html', c.nav.projects, pageId === 'projects'),
-    navLink('life.html', c.nav.life, pageId === 'life'),
-    navLink('plans.html', c.nav.plans, pageId === 'plans'),
-    navLink('contact.html', c.nav.contact, pageId === 'contact')
-  ];
-  const list = `        <ul id="site-menu" class="nav-list">
-${links.join('\n')}
-        </ul>`;
-  return { toggle, list };
-}
-
-function buildLangSwitcher(c, pageId) {
-  const links = LANGS.map((code) => {
-    const href = code === c.meta.lang ? `${pageId}.html` : `../${code}/${pageId}.html`;
-    const current = code === c.meta.lang;
-    const attrs = current
-      ? { href, lang: code, hreflang: code, 'aria-current': 'true' }
-      : { href, lang: code, hreflang: code };
-    return `        <li>${tag('a', attrs, [escapeHtml(c.languageSwitcher.languages[code])])}</li>`;
-  });
-  return `      <ul class="lang-switcher" aria-label="${escapeHtml(c.languageSwitcher.label)}">
-        <li class="lang-switcher-hint" aria-hidden="true">${escapeHtml(c.languageSwitcher.label)}:</li>
-${links.join('\n')}
-      </ul>`;
-}
-
-function placeholderPhoto(c) {
-  return `      <figure class="hero-photo">
-        <svg viewBox="0 0 4 5" role="img" aria-label="${escapeHtml(c.home.photoAlt)}" focusable="false">
-          <rect width="4" height="5" fill="#e3efec"></rect>
-          <circle cx="2" cy="1.8" r="0.7" fill="#0f5c4f" opacity="0.55"></circle>
-          <path d="M0.6 5 A1.4 1.4 0 0 1 3.4 5 Z" fill="#0f5c4f" opacity="0.55"></path>
-        </svg>
-        <figcaption>${escapeHtml(c.home.photoCaption)}</figcaption>
-      </figure>`;
-}
-
-function renderHome(c, pageId) {
-  return `    <section class="hero">
-      <div>
-        <h1 class="fade-in">${escapeHtml(c.home.heading)}</h1>
-        <p class="intro fade-in">${escapeHtml(c.home.intro)}</p>
-      </div>
-${placeholderPhoto(c)}
-    </section>
-    <section class="section">
-      <h2 class="section-title">${escapeHtml(c.home.sectionsTitle)}</h2>
-      <ul class="card-grid">
-${c.home.sections
-  .map(
-    (s) => `        <li class="card">
-          <h3><a href="${escapeHtml(s.href)}">${escapeHtml(s.title)}</a></h3>
-          <p>${escapeHtml(s.description)}</p>
-        </li>`
-  )
-  .join('\n')}
-      </ul>
-    </section>`;
-}
-
-function renderEducation(c, pageId) {
-  const subjects = c.education.subjects.items
-    .map(
-      (s) => `        <li class="subject-item">
-          <h3>${escapeHtml(s.name)}</h3>
-          <p>${escapeHtml(s.description)}</p>
-        </li>`
-    )
-    .join('\n');
-  return `    <div class="page-header">
-      <h1>${escapeHtml(c.education.heading)}</h1>
-    </div>
-    <section class="section" aria-labelledby="edu-university">
-      <h2 id="edu-university" class="section-title">${escapeHtml(c.education.university.subtitle)}</h2>
-      <p><strong>${escapeHtml(c.education.university.name)}</strong></p>
-      <p>${escapeHtml(c.education.university.programme)}</p>
-      <p>${escapeHtml(c.education.university.years)}</p>
-    </section>
-    <section class="section" aria-labelledby="edu-school">
-      <h2 id="edu-school" class="section-title">${escapeHtml(c.education.school.subtitle)}</h2>
-      <p>${escapeHtml(c.education.school.text)}</p>
-    </section>
-    <section class="section" aria-labelledby="edu-subjects">
-      <h2 id="edu-subjects" class="section-title">${escapeHtml(c.education.subjects.subtitle)}</h2>
-      <ul class="subject-list">
-${subjects}
-      </ul>
-    </section>`;
-}
-
-function renderProjects(c, pageId) {
-  const cards = c.projects.items
-    .map(
-      (p) => `        <li class="card">
-          <h3>${escapeHtml(p.name)}</h3>
-          <p>${escapeHtml(p.problem)}</p>
-          <p class="tagline">${escapeHtml(p.stack)}</p>
-          <p><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.projects.githubLink)}</a></p>
-        </li>`
-    )
-    .join('\n');
-  return `    <div class="page-header">
-      <h1>${escapeHtml(c.projects.heading)}</h1>
-      <p>${escapeHtml(c.projects.intro)}</p>
-    </div>
-    <section class="section">
-      <ul class="card-grid card-grid--projects">
-${cards}
-      </ul>
-    </section>`;
-}
-
-function renderLife(c, pageId) {
-  const hobbies = c.life.hobbies.items
-    .map(
-      (h) => `        <li class="subject-item">
-          <h3>${escapeHtml(h.name)}</h3>
-          <p>${escapeHtml(h.description)}</p>
-        </li>`
-    )
-    .join('\n');
-  const list = (items) =>
-    items.map((i) => `        <li>${escapeHtml(i)}</li>`).join('\n');
-  return `    <div class="page-header">
-      <h1>${escapeHtml(c.life.heading)}</h1>
-    </div>
-    <section class="section" aria-labelledby="life-hobbies">
-      <h2 id="life-hobbies" class="section-title">${escapeHtml(c.life.hobbies.subtitle)}</h2>
-      <ul class="subject-list">
-${hobbies}
-      </ul>
-    </section>
-    <section class="section" aria-labelledby="life-achievements">
-      <h2 id="life-achievements" class="section-title">${escapeHtml(c.life.achievements.subtitle)}</h2>
-      <ul class="list-plain">
-${list(c.life.achievements.items)}
-      </ul>
-    </section>
-    <section class="section" aria-labelledby="life-activities">
-      <h2 id="life-activities" class="section-title">${escapeHtml(c.life.extracurricular.subtitle)}</h2>
-      <ul class="list-plain">
-${list(c.life.extracurricular.items)}
-      </ul>
-    </section>`;
-}
-
-function renderPlans(c, pageId) {
-  const list = (items) =>
-    items.map((i) => `        <li>${escapeHtml(i)}</li>`).join('\n');
-  return `    <div class="page-header">
-      <h1>${escapeHtml(c.plans.heading)}</h1>
-    </div>
-    <section class="section" aria-labelledby="plans-study">
-      <h2 id="plans-study" class="section-title">${escapeHtml(c.plans.study.subtitle)}</h2>
-      <ul class="list-plain">
-${list(c.plans.study.items)}
-      </ul>
-    </section>
-    <section class="section" aria-labelledby="plans-career">
-      <h2 id="plans-career" class="section-title">${escapeHtml(c.plans.career.subtitle)}</h2>
-      <ul class="list-plain">
-${list(c.plans.career.items)}
-      </ul>
-    </section>`;
-}
-
-function renderContact(c, pageId) {
-  const f = c.contact.form;
-  return `    <div class="page-header">
-      <h1>${escapeHtml(c.contact.heading)}</h1>
-      <p>${escapeHtml(c.contact.intro)}</p>
-    </div>
-    <section class="section">
-      <form class="contact-form" novalidate data-sending-message="${escapeHtml(f.sending)}">
-        <div class="field">
-          <label for="cf-name">${escapeHtml(f.name)}</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="${escapeHtml(f.namePlaceholder)}" aria-describedby="name-error">
-          <span id="name-error" class="field-error" data-message="${escapeHtml(f.nameError)}" role="alert"></span>
-        </div>
-        <div class="field">
-          <label for="cf-email">${escapeHtml(f.email)}</label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="${escapeHtml(f.emailPlaceholder)}" aria-describedby="email-error">
-          <span id="email-error" class="field-error" data-message="${escapeHtml(f.emailError)}" role="alert"></span>
-        </div>
-        <div class="field">
-          <label for="cf-message">${escapeHtml(f.message)}</label>
-          <textarea id="cf-message" name="message" required placeholder="${escapeHtml(f.messagePlaceholder)}" aria-describedby="message-error"></textarea>
-          <span id="message-error" class="field-error" data-message="${escapeHtml(f.messageError)}" role="alert"></span>
-        </div>
-        <button class="button" type="submit">${escapeHtml(f.submit)}</button>
-        <p id="form-status" class="form-status" role="status" hidden></p>
-      </form>
-    </section>
-    <section class="section" aria-labelledby="contact-links">
-      <h2 id="contact-links" class="section-title">${escapeHtml(c.contact.links.subtitle)}</h2>
-      <ul class="list-plain">
-        <li><a href="${escapeHtml(c.contact.links.githubUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.contact.links.github)}</a></li>
-        <li><a href="${escapeHtml(c.contact.links.linkedinUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.contact.links.linkedin)}</a></li>
-      </ul>
-    </section>
-    <section class="section" aria-labelledby="contact-privacy">
-      <h2 id="contact-privacy" class="section-title">${escapeHtml(c.contact.privacy.subtitle)}</h2>
-      <p>${escapeHtml(c.contact.privacy.text)}</p>
-    </section>`;
-}
-
-const RENDERERS = {
-  index: renderHome,
-  education: renderEducation,
-  projects: renderProjects,
-  life: renderLife,
-  plans: renderPlans,
-  contact: renderContact
+const icons = {
+  github: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.7.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>',
+  linkedin: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 5.5h3V15H1zM2.5 1a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5zM6 5.5h2.9v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.6 2 3.6 4.6V15h-3v-4.6c0-1.1 0-2.5-1.5-2.5S9 9 9 10.3V15H6z"/></svg>',
+  mail: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 3h14v10H1zm1.5 1.5v.3L8 8.6l5.5-3.8v-.3zm11 1.9L8 10.2 2.5 6.4v5.1h11z"/></svg>'
 };
 
-function fill(template, replacements) {
-  let out = template;
-  for (const [key, value] of Object.entries(replacements)) {
-    out = out.split(key).join(value);
-  }
-  return out;
+function header(c, page) {
+  const nav = site.pages
+    .map((p) => {
+      const cur = p === page ? ' aria-current="page"' : '';
+      return `<li><a href="${file(p)}"${cur}>${esc(c.nav[p])}</a></li>`;
+    })
+    .join('');
+
+  const langs = site.langs
+    .map((l) => {
+      const cur = l.code === c.lang ? ' aria-current="true"' : '';
+      return `<li><a href="../${l.code}/${file(page)}" lang="${l.code}" hreflang="${l.code}"${cur} data-lang="${l.code}"><abbr title="${esc(l.label)}">${esc(l.short)}</abbr><span class="sr-only"> ${esc(l.label)}</span></a></li>`;
+    })
+    .join('');
+
+  return `<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">NK</span><span class="logo__name">${esc(c.pages.index.h1)}</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">${esc(c.ui.menu)}</button>
+    <nav id="nav" class="nav" aria-label="${esc(c.ui.navLabel)}"><ul>${nav}</ul></nav>
+    <nav class="langs-nav" aria-label="${esc(c.ui.langLabel)}"><ul class="langs">${langs}</ul></nav>
+  </div>
+</header>`;
 }
 
-function buildLanguage(template, c) {
-  const lang = c.meta.lang;
-  const outDir = path.join(DIST_DIR, lang);
-  fs.mkdirSync(outDir, { recursive: true });
+function footer(c) {
+  return `<footer class="foot">
+  <div class="wrap foot__row">
+    <p>© 2026 ${esc(c.pages.index.h1)} · ${esc(c.ui.role)}</p>
+    <p>${esc(c.ui.footer)} <a href="contact.html#privacy">${esc(c.ui.privacyLink)}</a> · ${ext(site.repo, c.ui.source, c)}</p>
+  </div>
+</footer>`;
+}
 
-  for (const pageId of PAGES) {
-    const page = c[pageId === 'index' ? 'home' : pageId];
-    const nav = buildNav(c, pageId);
-    const replacements = {
-      '{{lang}}': lang,
-      '{{pageTitle}}': page.title,
-      '{{metaDescription}}': page.metaDescription,
-      '{{root}}': '../',
-      '{{pageId}}': pageId,
-      '{{navLabel}}': c.nav.home,
-      '{{skipToContent}}': c.nav.skipToContent,
-      '{{navToggle}}': nav.toggle,
-      '{{navList}}': nav.list,
-      '{{siteName}}': c.meta.siteName,
-      '{{langSwitcher}}': buildLangSwitcher(c, pageId),
-      '{{pageHint}}': c.languageSwitcher.pageHint,
-      '{{noCookies}}': c.footer.noCookies,
-      '{{copyright}}': c.footer.copyright,
-      '{{content}}': RENDERERS[pageId](c, pageId === 'index' ? 'index' : pageId)
-    };
-    const html = fill(template, replacements);
-    fs.writeFileSync(path.join(outDir, `${pageId}.html`), html);
+function pageHead(c, page, h1, lead) {
+  return `<div class="page-head reveal">
+  <p class="eyebrow">${String(site.pages.indexOf(page)).padStart(2, '0')} / ${esc(c.nav[page])}</p>
+  <h1>${esc(h1)}</h1>
+  ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
+</div>`;
+}
+
+const render = {
+  index(c) {
+    const p = c.pages.index;
+    const facts = p.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('');
+    const cards = Object.entries(p.cards)
+      .map(([k, text], i) => `<li class="card reveal"><a class="card__link" href="${file(k)}"><span class="card__num">${String(i + 1).padStart(2, '0')}</span><span class="card__title">${esc(c.nav[k])}</span><span class="card__text">${esc(text)}</span></a></li>`)
+      .join('');
+    return `<section class="hero">
+  <div class="hero__text reveal">
+    <p class="eyebrow">${esc(p.kicker)}</p>
+    <h1>${esc(p.h1)}</h1>
+    <p class="hero__role">${esc(c.ui.role)}</p>
+    <p class="lead">${esc(p.intro)}</p>
+    <p class="actions"><a class="btn" href="projects.html">${esc(p.ctaProjects)}</a> <a class="btn btn--ghost" href="contact.html">${esc(p.ctaContact)}</a></p>
+  </div>
+  <figure class="hero__photo reveal">
+    <picture>
+      <source srcset="../assets/img/nurzhan-480.webp 480w, ../assets/img/nurzhan-800.webp 800w" sizes="(max-width: 760px) 70vw, 360px" type="image/webp">
+      <img src="../assets/img/nurzhan-480.jpg" width="480" height="480" alt="${esc(p.photoAlt)}" fetchpriority="high">
+    </picture>
+  </figure>
+</section>
+<section class="block" aria-labelledby="facts-h">
+  <h2 id="facts-h">${esc(p.factsTitle)}</h2>
+  <dl class="facts reveal">${facts}</dl>
+</section>
+<section class="block" aria-labelledby="cards-h">
+  <h2 id="cards-h">${esc(p.cardsTitle)}</h2>
+  <ul class="cards">${cards}</ul>
+</section>`;
+  },
+
+  education(c) {
+    const p = c.pages.education;
+    const subj = p.subjects.map((s) => `<li class="subject reveal"><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('');
+    const now = p.now.map((s) => `<li>${esc(s)}</li>`).join('');
+    return `${pageHead(c, 'education', p.h1, p.lead)}
+<section class="block" aria-labelledby="uni-h">
+  <h2 id="uni-h">${esc(p.uniTitle)}</h2>
+  <ol class="timeline">
+    <li class="reveal"><p class="timeline__when">${esc(p.uni.years)}</p><h3>${esc(p.uni.name)}</h3><p>${esc(p.uni.school)}</p><p>${esc(p.uni.programme)}</p><p>${esc(p.uni.lang)}</p></li>
+    <li class="reveal"><p class="timeline__when">${esc(p.school.years)}</p><h3>${esc(p.schoolTitle)}: ${esc(p.school.name)}</h3><p>${esc(p.school.note)}</p></li>
+  </ol>
+</section>
+<section class="block" aria-labelledby="subj-h">
+  <h2 id="subj-h">${esc(p.subjectsTitle)}</h2>
+  <p class="note">${esc(p.subjectsNote)}</p>
+  <ul class="subjects">${subj}</ul>
+</section>
+<section class="block" aria-labelledby="now-h">
+  <h2 id="now-h">${esc(p.nowTitle)}</h2>
+  <ul class="tags">${now}</ul>
+</section>`;
+  },
+
+  projects(c) {
+    const p = c.pages.projects;
+    const items = site.projects
+      .map((pr) => {
+        const t = p.items[pr.id];
+        const stack = pr.stack.map((s) => `<li>${esc(s)}</li>`).join('');
+        return `<li class="project reveal"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><ul class="tags tags--small">${stack}</ul><p class="project__link">${ext(pr.repo, p.code, c, 'arrow')}</p></li>`;
+      })
+      .join('');
+    const priv = p.private.map((s) => `<li>${esc(s)}</li>`).join('');
+    return `${pageHead(c, 'projects', p.h1, p.lead)}
+<ul class="projects">${items}</ul>
+<section class="block" aria-labelledby="priv-h">
+  <h2 id="priv-h">${esc(p.privateTitle)}</h2>
+  <ul class="plain">${priv}</ul>
+</section>`;
+  },
+
+  life(c) {
+    const p = c.pages.life;
+    const hob = p.hobbies.map((h) => `<li class="subject reveal"><h3>${esc(h.name)}</h3><p>${esc(h.text)}</p></li>`).join('');
+    const ach = p.achievements.map((a) => `<li class="reveal"><p class="timeline__when">${esc(a.year)}</p><p>${esc(a.text)}</p></li>`).join('');
+    const extra = p.extra.map((e) => `<li class="subject reveal"><h3>${esc(e.name)}</h3><p>${esc(e.text)}</p></li>`).join('');
+    return `${pageHead(c, 'life', p.h1, p.lead)}
+<section class="block" aria-labelledby="hob-h"><h2 id="hob-h">${esc(p.hobbiesTitle)}</h2><ul class="subjects">${hob}</ul></section>
+<section class="block" aria-labelledby="ach-h"><h2 id="ach-h">${esc(p.achTitle)}</h2><ol class="timeline">${ach}</ol></section>
+<section class="block" aria-labelledby="ex-h"><h2 id="ex-h">${esc(p.extraTitle)}</h2><ul class="subjects">${extra}</ul></section>`;
+  },
+
+  plans(c) {
+    const p = c.pages.plans;
+    const steps = p.steps.map((s) => `<li class="reveal"><p class="timeline__when">${esc(s.when)}</p><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('');
+    return `${pageHead(c, 'plans', p.h1, p.lead)}
+<ol class="timeline timeline--big">${steps}</ol>`;
+  },
+
+  contact(c) {
+    const p = c.pages.contact;
+    const f = p.form;
+    const errs = { name: f.errName, email: f.errEmail, short: f.errShort, long: f.errLong };
+    const field = (id, label, input) => `<div class="field">
+      <label for="f-${id}">${esc(label)} <span class="req">(${esc(f.required)})</span></label>
+      ${input}
+      <p class="field__err" id="f-${id}-err" hidden></p>
+    </div>`;
+    return `${pageHead(c, 'contact', p.h1, p.lead)}
+<div class="contact">
+  <form class="form reveal" id="contact-form" novalidate data-to="${esc(site.email)}" data-subject="${esc(f.subject)}" data-errors="${esc(JSON.stringify(errs))}">
+    ${field('name', f.name, '<input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-err">')}
+    ${field('email', f.email, '<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="f-email-err">')}
+    ${field('message', f.message, '<textarea id="f-message" name="message" rows="6" maxlength="1000" required aria-describedby="f-message-err"></textarea>')}
+    <button class="btn" type="submit">${esc(f.send)}</button>
+    <p class="form__status" id="form-status" role="status" data-ok="${esc(f.ok)}"></p>
+  </form>
+  <aside class="contact__side reveal">
+    <h2>${esc(p.linksTitle)}</h2>
+    <ul class="links">
+      <li>${icons.github}${ext(site.github, 'GitHub', c)}</li>
+      <li>${icons.linkedin}${ext(site.linkedin, 'LinkedIn', c)}</li>
+      <li>${icons.mail}<a href="mailto:${esc(site.email)}">Email</a></li>
+    </ul>
+    <h2 id="privacy">${esc(p.privacyTitle)}</h2>
+    <p>${esc(p.privacy)}</p>
+  </aside>
+</div>`;
+  }
+};
+
+function layout(c, page, body) {
+  const p = c.pages[page];
+  const alt = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/${file(page)}">`).join('\n  ');
+  return `<!DOCTYPE html>
+<html lang="${c.lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>${esc(p.title)}</title>
+  <meta name="description" content="${esc(p.description)}">
+  <meta property="og:title" content="${esc(p.title)}">
+  <meta property="og:description" content="${esc(p.description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${site.url}/${c.lang}/${file(page)}">
+  <meta property="og:image" content="${site.url}/assets/img/nurzhan-800.jpg">
+  <link rel="canonical" href="${site.url}/${c.lang}/${file(page)}">
+  ${alt}
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/main.js" defer></script>${page === 'contact' ? '\n  <script src="../assets/form.js" defer></script>' : ''}
+</head>
+<body data-page="${page}">
+<a class="skip" href="#main">${esc(c.ui.skip)}</a>
+${header(c, page)}
+<main id="main" class="wrap" tabindex="-1">
+${body}
+</main>
+${footer(c)}
+</body>
+</html>
+`;
+}
+
+function rootPage(all) {
+  const cards = site.langs
+    .map((l) => {
+      const c = all[l.code];
+      return `<li><a class="pick" href="${l.code}/index.html" lang="${l.code}" hreflang="${l.code}" data-lang="${l.code}"><span class="pick__short">${esc(l.short)}</span><span class="pick__label">${esc(l.label)}</span><span class="pick__hint">${esc(c.ui.role)}</span></a></li>`;
+    })
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Нұржан Қалмұрат · Нуржан Калмурат · Nurzhan Kalmurat</title>
+  <meta name="description" content="Personal website of Nurzhan Kalmurat in Kazakh, Russian and English. Нұржан Қалмұраттың жеке сайты. Личный сайт Нуржана Калмурата.">
+  <link rel="canonical" href="${site.url}/">
+  ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}/${l}/index.html">`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${site.url}/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body class="root">
+<main id="main" class="wrap root__main">
+  <p class="logo"><span class="logo__mark" aria-hidden="true">NK</span></p>
+  <h1><span lang="kk">Нұржан Қалмұрат</span> <span class="root__sep" aria-hidden="true">·</span> <span lang="ru">Нуржан Калмурат</span> <span class="root__sep" aria-hidden="true">·</span> <span lang="en">Nurzhan Kalmurat</span></h1>
+  <p class="lead"><span lang="kk">Тілді таңдаңыз</span> / <span lang="ru">Выберите язык</span> / <span lang="en">Choose a language</span></p>
+  <ul class="picks">${cards}</ul>
+</main>
+</body>
+</html>
+`;
+}
+
+function notFound(all) {
+  const blocks = site.langs
+    .map((l) => {
+      const c = all[l.code];
+      return `<section lang="${l.code}" class="nf"><h2>${esc(c.notFound.title)}</h2><p>${esc(c.notFound.text)} <a href="/${l.code}/index.html">${esc(c.nav.index)}</a></p></section>`;
+    })
+    .join('\n');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Page not found</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="root">
+<main id="main" class="wrap root__main">
+  <h1 class="nf__code">404</h1>
+  ${blocks}
+</main>
+</body>
+</html>
+`;
+}
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const name of fs.readdirSync(from)) {
+    const src = path.join(from, name);
+    const dst = path.join(to, name);
+    if (fs.statSync(src).isDirectory()) copyDir(src, dst);
+    else fs.copyFileSync(src, dst);
   }
 }
 
 function build() {
-  const template = readFile(path.join(TEMPLATE_DIR, 'page.html'));
+  fs.rmSync(DIST, { recursive: true, force: true });
+  const all = Object.fromEntries(LANGS.map((l) => [l, readJson(`content/${l}.json`)]));
+
+  let count = 0;
   for (const lang of LANGS) {
-    const c = readJson(path.join(CONTENT_DIR, `${lang}.json`));
-    buildLanguage(template, c);
+    const c = all[lang];
+    fs.mkdirSync(path.join(DIST, lang), { recursive: true });
+    for (const page of site.pages) {
+      fs.writeFileSync(path.join(DIST, lang, file(page)), layout(c, page, render[page](c)));
+      count++;
+    }
   }
+  fs.writeFileSync(path.join(DIST, 'index.html'), rootPage(all));
+  fs.writeFileSync(path.join(DIST, '404.html'), notFound(all));
+  copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
+  fs.copyFileSync(path.join(ROOT, 'public', '.htaccess'), path.join(DIST, '.htaccess'));
+  fs.copyFileSync(path.join(ROOT, 'public', 'robots.txt'), path.join(DIST, 'robots.txt'));
 
-  const picker = readFile(path.join(TEMPLATE_DIR, 'language-picker.html'));
-  fs.mkdirSync(path.join(DIST_DIR, 'assets'), { recursive: true });
-  fs.writeFileSync(path.join(DIST_DIR, 'index.html'), picker);
-  fs.copyFileSync(
-    path.join(ROOT, 'assets', 'styles.css'),
-    path.join(DIST_DIR, 'assets', 'styles.css')
-  );
-  fs.copyFileSync(
-    path.join(ROOT, 'assets', 'script.js'),
-    path.join(DIST_DIR, 'assets', 'script.js')
-  );
-
-  console.log(`Built ${LANGS.length} languages x ${PAGES.length} pages + language picker into dist/`);
+  console.log(`built ${count} pages + index + 404 -> dist/`);
 }
 
-build();
+if (require.main === module) build();
+
+module.exports = { esc, build, render, layout, site };
