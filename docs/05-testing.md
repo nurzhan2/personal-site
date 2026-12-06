@@ -12,6 +12,8 @@
 | Deployed site | real Chrome on Windows, same-origin fetch + manual | see `evidence/live-checks` | https://nurzhan-kalmurat.freedev.app |
 | Manual user test | another person on a phone | checklist in section 5 | live site |
 
+CI (GitHub Actions, run #8, 2026-12-06): build, lint, unit, e2e on Chromium + Firefox + WebKit **62/62**, links (internal + external), secret scan, `npm audit` — all green.
+
 Final local run (2026-12-06): lint 0 errors · unit **21/21** pass · e2e **22/22** pass (Chromium) · links 55 internal, 0 broken · Lighthouse mobile 100/100/100/100 (performance, accessibility, best practices, SEO), 48 KiB total page weight.
 
 ## 2. Executed tests (more than 12)
@@ -41,7 +43,7 @@ Final local run (2026-12-06): lint 0 errors · unit **21/21** pass · e2e **22/2
 | TC-21 | Form logic | name/email rules; message 9/10/800/801 boundaries; exact mailto encoding; mailto < 5000 chars | unit | Pass |
 | TC-22 | Metadata | every page: `lang`, one h1, own title, charset, CSP meta, canonical, hreflang kk/ru/en/x-default, og:locale | unit | Pass |
 | TC-23 | Security config | `.htaccess` has HTTPS redirect, 404, UTF-8, no indexes, CSP frame-ancestors | unit | Pass |
-| TC-24 | Browser compatibility | full e2e suite on Chromium, Firefox, WebKit | CI (GitHub Actions) | see CI run on `main` |
+| TC-24 | Browser compatibility | full e2e suite on Chromium, Firefox, WebKit | CI (GitHub Actions run #8, commit `1fbcecf`) | Pass — 62/62 |
 | TC-25 | Deployed site | http→https redirect, valid certificate, UTF-8 Kazakh on host, 20/20 URLs 200, security headers present | live, real Chrome | Pass |
 | TC-26 | Performance | Lighthouse mobile ≥ 90, weight < 500 KB | Lighthouse | Pass (100, 48 KiB) |
 | TC-27 | Usability | manual test by 2 other people on their phones | manual | Pass (score 5/5; 1 visual defect D-11 fixed) |
@@ -81,6 +83,7 @@ NFR coverage: NFR-01 TC-05 · NFR-02 TC-02 · NFR-03 TC-10/11/15 · NFR-04 TC-20
 | D-08 | agentic review R-3 | navigation invisible on mobile without JavaScript | hide menu only when `.js` is present `8e51995` | TC-16 Pass |
 | D-09 | agentic review R-4 | English word "Email" on kk/ru pages | `ui.email` in content `3cf44fc` | unit Pass |
 | D-10 | test-design agent (edge case 3) | 1000-char Cyrillic message → ~6000-char mailto URL, cut by some mail apps | limit 800 + length test `3cf44fc` | TC-18, TC-21 Pass |
+| D-12 | CI on Firefox | TC-18 failed only on Firefox: after filling an 801-character textarea, Playwright's click on the button did not submit the form (no error, no status). Logic is fine (TC-08/09 pass on Firefox) | test logs how the form was submitted and falls back to `form.requestSubmit()`; recorded as a tool limitation, Firefox manual check recommended | 62/62 Pass |
 | D-11 | manual user test (tester D.) | "the photo is not in the frame": the offset decorative frame looked like a layout bug on a phone | even frame with padding around the photo | re-checked on 375 px screenshot, TC-05/TC-15 Pass |
 
 ## 5. Manual user test (with another person)

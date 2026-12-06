@@ -53,7 +53,7 @@ The five checkpoints from the TSIS brief were **not held** with the teacher duri
 ## CP5 — Launch review
 **Asked:** public URL, final evidence, reflection and short demonstration.
 **Ready:**
-- Public URL https://nurzhan-kalmurat.freedev.app (HTTPS), release tag `v1.0`, `04_Demo.txt`
+- Public URL https://nurzhan-kalmurat.freedev.app (HTTPS), releases `v1.0` and final `v1.1` (commit `1fbcecf`) with `release.zip`, `04_Demo.txt`
 - Launch evidence (live checks, screenshots, Lighthouse) — report §8
 - Reflection 400–600 words — `docs/08-reflection.md`
 - Demo plan (3 min): root → kk home → switch to ru on Projects → contact form errors → mobile menu → show `AGENTS.md`, tests running, review table.
