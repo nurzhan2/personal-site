@@ -205,6 +205,62 @@ async function suite(browserName, base) {
     assert(alt && alt.length > 10, 'alt');
   });
 
+
+  if (browserName === 'chromium') {
+    await run('TC-15', `${tag} axe-core at 375px (mobile layout, menu open) on 6 kk pages: 0 violations`, async () => {
+      const mctx = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
+      const mp = await mctx.newPage();
+      const found = [];
+      for (const p of site.pages) {
+        await mp.goto(`${base}/kk/${p}.html`);
+        await mp.click('.menu-btn');
+        const r = await new AxeBuilder({ page: mp }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+        r.violations.forEach((v) => found.push(`kk/${p}: ${v.id} ${v.nodes[0].target}`));
+      }
+      await mctx.close();
+      assert(found.length === 0, found.join('\n     '));
+    });
+  }
+
+  await run('TC-16', `${tag} JavaScript disabled: content visible, navigation usable at 375px, language links work`, async () => {
+    const nctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+    const np = await nctx.newPage();
+    await np.goto(`${base}/ru/index.html`);
+    assert(await np.locator('#nav').isVisible(), 'nav hidden without JS');
+    assert(!(await np.locator('.menu-btn').isVisible()), 'useless menu button shown without JS');
+    assert(await np.locator('.card').first().isVisible(), 'cards hidden without JS');
+    await np.click('#nav a[href="life.html"]');
+    await np.click('.langs a[data-lang="kk"]');
+    assert(np.url().endsWith('/kk/life.html'), np.url());
+    await nctx.close();
+  });
+
+  await run('TC-17', `${tag} localStorage blocked: no JS errors, menu and form still work`, async () => {
+    const sctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    await sctx.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
+    });
+    const sp = await sctx.newPage();
+    const errs = [];
+    sp.on('pageerror', (e) => errs.push(e.message));
+    await sp.goto(`${base}/`);
+    await sp.goto(`${base}/en/contact.html`);
+    await sp.click('.menu-btn');
+    assert(await sp.locator('#nav').isVisible(), 'menu broken');
+    await sp.click('#contact-form button[type=submit]');
+    assert(await sp.locator('#f-name-err').isVisible(), 'form broken');
+    assert(errs.length === 0, errs.join('; '));
+    await sctx.close();
+  });
+
+  await run('TC-18', `${tag} message over 800 characters shows the "too long" error`, async () => {
+    await page.goto(`${base}/ru/contact.html`);
+    await page.fill('#f-name', 'Тест');
+    await page.fill('#f-email', 'test@mail.kz');
+    await page.fill('#f-message', 'ә'.repeat(801));
+    await page.click('#contact-form button[type=submit]');
+    assert(/800/.test(await page.locator('#f-message-err').innerText()), 'long error missing');
+  });
   await browser.close();
 }
 
